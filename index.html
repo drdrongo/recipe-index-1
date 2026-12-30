@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pregnancy recipe index</title>
+<meta name="description" content="Searchable index of a Japanese pregnancy cookbook, with English translations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='16' fill='%23cf3a22'/%3E%3Crect x='16' width='16' height='16' fill='%232b7a3d'/%3E%3Crect y='16' width='16' height='16' fill='%232f459f'/%3E%3Crect x='16' y='16' width='16' height='16' fill='%23f3b431'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1715);--ink:light-dark(#211c19,#f5efe9);--mut:light-dark(#675d56,#b8aca2);--line:light-dark(#e4ddd7,#3a332e);--soft:light-dark(#f4f0ec,#2a2521);--red:light-dark(#cc3a22,#f0664c);
+--M:light-dark(#d8432a,#ee6449);--S:light-dark(#2b7a3d,#55ad69);--G:light-dark(#6b3f26,#b98463);--U:light-dark(#2f459f,#8095ee);--D:light-dark(#dd7590,#ee92a8);--K:light-dark(#eba51f,#f3b431);--R:light-dark(#2f97a5,#5bb8c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+h1{font-weight:900;font-size:clamp(25px,7.1vw,44px);line-height:1.05;padding-block:20px 16px}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;border:0;border-radius:0;min-height:76px;padding:9px 8px 9px 10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;line-height:1.15;background:var(--c);color:var(--t)}
+.tile b{font-weight:900;font-size:15px}.tile span{font-size:13px;font-weight:700}
+.tile i{font-style:normal;display:flex;justify-content:space-between;align-items:end;gap:2px;white-space:nowrap;font-size:13px;font-weight:700}
+.tile svg{width:20px;height:20px;fill:currentColor;display:block}
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 7px var(--t)}
+.on .tile:not([aria-pressed=true]){filter:saturate(.25)}
+.tile:focus-visible{outline-offset:-8px;outline-color:var(--t)}
+@media(min-width:900px){#tiles{grid-template-columns:repeat(8,minmax(0,1fr))}.tile{min-height:116px;padding:14px 16px}.tile b{font-size:19px}.tile span,.tile i{font-size:15px}h1{padding-block:30px 22px}}
+</style>
+<header><div class="w"><h1>Pregnancy recipe index</h1></div>
+<div id="tiles" role="group" aria-label="Meal type"></div></header>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px 10px}
+#bar .w{display:flex;gap:8px}
+#q{flex:1;height:48px;border:2px solid var(--ink);border-radius:24px;background:var(--bg);padding:0 18px;font-size:16px}
+#q::placeholder{color:var(--mut);opacity:1}#q::-webkit-search-cancel-button{display:none}
+.pill{height:44px;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);padding:0 14px;font-weight:700;font-size:15px}
+#qx{height:48px;border-radius:24px}
+#ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:12px}
+#ctl label{position:relative;display:block}#ctl label>span{position:absolute;left:16px;top:5px;font-size:13px;color:var(--mut);line-height:1;pointer-events:none}
+#ctl select,#ingb{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:17px 30px 0 16px;font-weight:700;font-size:16px;text-align:left;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;background:var(--bg)}
+#ctl label::after,#ingb::after{content:"";position:absolute;right:16px;top:21px;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+#ingb{position:relative;white-space:nowrap;overflow:hidden}#ingb span{position:absolute;left:16px;top:5px;font-size:13px;line-height:1;color:var(--mut)}
+#ctl .set{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+#st{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:48px;padding-bottom:6px}
+#n{font-weight:900;font-size:18px;margin-right:auto}
+.x{height:44px;border:0;border-radius:22px;background:var(--soft);padding:0 13px;font-size:14px;font-weight:700}
+#msg{width:100%;font-size:14px;color:var(--red);font-weight:700}
+@media(min-width:900px){#ctl{grid-template-columns:repeat(4,1fr)}}
+</style>
+<div id="bar"><div class="w"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search dishes" placeholder="かぼちゃ, kabocha, pumpkin, p.66"><button class="pill" id="qx" type="button" hidden>Clear</button></div></div>
+<main class="w">
+<div id="ctl">
+<label><span>Sort by</span><select id="sort"><option value="page">Page number</option><option value="type">Meal type</option><option value="en">English A–Z</option><option value="ja">Japanese あ–ん</option></select></label>
+<label><span>Chapter</span><select id="sec"><option value="">All chapters</option></select></label>
+<button type="button" id="ingb" aria-haspopup="dialog"><span>Ingredients</span><em id="ingt" style="font-style:normal">Any</em></button>
+<label><span>Cooked it</span><select id="ck"><option value="">All dishes</option><option value="y">Cooked</option><option value="n">Not cooked yet</option></select></label>
+</div>
+<div id="st"><p id="n" role="status"></p><span id="act" style="display:contents"></span><button class="x" id="cmp" type="button" aria-pressed="false">Compact</button><p id="msg" role="alert" hidden></p></div>
+<style>
+.gh{padding:34px 0 10px;border-bottom:3px solid var(--ink)}.gh p{font-size:14px;color:var(--mut);font-weight:700}
+.gh h2{font-weight:900;font-size:24px;line-height:1.2}.gh h2 span{font-size:17px;font-weight:700;margin-left:6px}
+.gh:first-child{padding-top:10px}
+.row{display:grid;grid-template-columns:54px minmax(0,1fr) 46px;column-gap:10px;padding-block:14px;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 150px}
+.pg{font-size:13px;font-weight:700;color:var(--mut);line-height:1.3}.pg b{display:block;font-weight:900;font-size:23px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.dot{display:block;width:16px;height:16px;border-radius:50%;background:var(--c);margin:5px 0 3px}.dot.o{background:none;border:4px solid var(--c)}
+.row h3{font-weight:700;font-size:18px;line-height:1.4}.kana{font-size:13px;color:var(--mut);line-height:1.45}
+.en{font-weight:900;font-size:16px;line-height:1.35;padding-top:5px}
+.tg{grid-column:2/3;display:flex;flex-wrap:wrap;gap:6px;padding-top:9px;align-items:center}
+.tg button{border:0;border-radius:16px;background:var(--soft);min-height:32px;padding:3px 12px;font-size:13px;font-weight:700;text-align:left;line-height:1.25}
+.tg .mn{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}.tg p{font-size:13px;color:var(--mut);width:100%}
+.ac{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:2px}
+.ac button{width:46px;height:46px;border:0;background:none;padding:10px;border-radius:50%}.ac svg{display:block;width:26px;height:26px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ac button:disabled{opacity:.35;cursor:default}
+.ac .f[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}.ac .k[aria-pressed=true] svg{fill:var(--S);stroke:var(--S)}.ac .k[aria-pressed=true] path{stroke:var(--bg)}
+.cmp .kana,.cmp .tg{display:none}.cmp .row{padding-block:8px;contain-intrinsic-size:auto 84px}.cmp .pg span:not(.dot){display:none}.cmp .row h3{font-size:16px}.cmp .en{padding-top:0;font-weight:700}.cmp .ac{gap:0}.cmp .ac button{height:38px;padding:6px 10px}
+#no{padding:36px 0 60px;font-size:17px}#no button{margin-top:14px}
+@media(min-width:900px){.row{grid-template-columns:76px minmax(0,1.5fr) minmax(0,1fr) 100px;column-gap:20px;contain-intrinsic-size:auto 120px}.tg{grid-column:3;grid-row:1;align-content:center;padding:0}.ac{grid-column:4;flex-direction:row;align-items:center}.pg b{font-size:28px}.row h3{font-size:19px}.en{font-size:17px}}
+</style>
+<ul id="list"></ul>
+<div id="no" hidden><p>No dishes match.</p><button class="pill" type="button" id="reset">Clear search and filters</button></div>
+</main>
+<style>
+#ft{background:var(--soft);margin-top:48px;padding-block:34px 48px}#ft h2{font-weight:900;font-size:22px;padding-bottom:10px}
+#ft .g{display:grid;gap:34px}#ft li{display:grid;grid-template-columns:50px 1fr;gap:10px;padding-block:7px;border-bottom:1px solid var(--line);line-height:1.4}#ft li b{font-weight:900}#ft li span{display:block;font-size:14px;color:var(--mut)}
+#ft .no p{padding-bottom:10px;max-width:62ch}
+@media(min-width:900px){#ft .g{grid-template-columns:1.2fr 1fr;gap:56px}}
+</style>
+<footer id="ft"><div class="w g"><section><h2>Advice pages in the book</h2><ul id="gd"></ul></section>
+<section class="no"><h2>About this index</h2>
+<p><span class="dot o" style="--c:var(--ink);display:inline-block;margin:0 6px 0 0;vertical-align:-2px"></span>An open ring means the contents pages give that dish no colored dot (snacks, store-bought twists, quick breakfasts, drinks). Its meal type is a best fit.</p>
+<p>Ingredient tags come from the dish titles only, so a recipe may use more than its tags show.</p>
+<p>Dishes in a set menu share the menu's page number.</p>
+<p>From the book: recipes serve 2, except some make-ahead dishes and snacks. Microwave times are for 600W; at 500W, multiply by 1.2.</p></section></div></footer>
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(760px,100%);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(20 14 10/.55)}
+#dh{display:flex;align-items:center;gap:8px;padding:16px 16px 10px}#dh h2{font-weight:900;font-size:22px;margin-right:auto}
+#dm{display:flex;gap:0;margin:0 16px 10px;border:1.5px solid var(--ink);border-radius:22px;overflow:hidden;flex:none}#dm button{flex:1;height:44px;border:0;background:none;font-weight:700;font-size:15px}#dm button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#db{overflow-y:auto;padding:0 16px 16px;overscroll-behavior:contain}#db h3{font-weight:900;font-size:17px;padding:14px 0 8px}#db div{display:flex;flex-wrap:wrap;gap:8px}
+#db button{min-height:44px;border:1.5px solid var(--line);border-radius:22px;background:none;padding:4px 15px;font-weight:700;font-size:15px}#db button small{font-size:13px;color:var(--mut);margin-left:5px}
+#db button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}#db button[aria-pressed=true] small{color:inherit}
+#df{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}#df button{width:100%;height:50px;border:0;border-radius:25px;background:var(--red);color:light-dark(#fff,#1a1715);font-weight:900;font-size:17px}
+@media(min-width:900px){dialog{margin:auto;border-radius:22px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div id="dh"><h2 id="dt">Ingredients</h2><button class="pill" type="button" id="dc">Clear</button></div>
+<div id="dm" role="group" aria-label="How to match"><button type="button" data-a="0">Has any of these</button><button type="button" data-a="1">Has all of these</button></div>
+<div id="db"></div><div id="df"><button type="button" id="dd"></button></div></dialog>
+<script>
+// Paste your Firebase Realtime Database URL between the quotes, for example
+// "https://my-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+// Left empty, favorites and cooked ticks are kept on each device only.
+const DB_URL = "https://pregnancy-recipe-index-1-default-rtdb.asia-southeast1.firebasedatabase.app";
+</script>
+<script>
+{
+const DATA={"secs":[
+{"part":2,"ja":"妊娠初期","en":"Early pregnancy"},
+{"part":2,"ja":"妊娠中期","en":"Mid pregnancy"},
+{"part":2,"ja":"妊娠後期","en":"Late pregnancy"},
+{"part":2,"ja":"安心して食べられる手作りおやつ","en":"Homemade snacks"},
+{"part":3,"ja":"肉のたんぱく質が摂れる作りおき","en":"Make-ahead: meat protein"},
+{"part":3,"ja":"魚のたんぱく質が摂れる作りおき","en":"Make-ahead: fish protein"},
+{"part":3,"ja":"植物性たんぱく質が摂れる作りおき","en":"Make-ahead: plant protein"},
+{"part":3,"ja":"鉄・葉酸が摂れる作りおき","en":"Make-ahead: iron and folate"},
+{"part":3,"ja":"カルシウムが摂れる作りおき","en":"Make-ahead: calcium"},
+{"part":3,"ja":"ビタミンCが摂れる作りおき","en":"Make-ahead: vitamin C"},
+{"part":3,"ja":"食物繊維・ミネラルが摂れる作りおき","en":"Make-ahead: fiber and minerals"},
+{"part":3,"ja":"市販食品アレンジレシピ","en":"Quick twists on store-bought food"},
+{"part":3,"ja":"すぐでき朝食メニュー","en":"Quick breakfasts"},
+{"part":4,"ja":"つわり","en":"Morning sickness"},
+{"part":4,"ja":"体重増加・血糖値が高い","en":"Weight gain and high blood sugar"},
+{"part":4,"ja":"便秘・下痢","en":"Constipation and diarrhea"},
+{"part":4,"ja":"貧血","en":"Anemia"},
+{"part":4,"ja":"むくみ・高血圧","en":"Swelling and high blood pressure"},
+{"part":4,"ja":"足がつる","en":"Leg cramps"},
+{"part":4,"ja":"頭痛","en":"Headaches"},
+{"part":4,"ja":"不眠・気分の落ち込み","en":"Insomnia and low mood"},
+{"part":4,"ja":"シミ・肌荒れ","en":"Dark spots and rough skin"},
+{"part":4,"ja":"さっぱりドリンク","en":"Refreshing drinks"},
+{"part":5,"ja":"産後・授乳期","en":"After birth and breastfeeding"}],
+"menus":[
+{"ja":"肉野菜炒めの献立","en":"Meat and vegetable stir-fry menu"},
+{"ja":"シーフードチャーハンの献立","en":"Seafood fried rice menu"},
+{"ja":"アクアパッツァの献立","en":"Acqua pazza menu"},
+{"ja":"タコライスの献立","en":"Taco rice menu"},
+{"ja":"牛肉とオクラのキムチ炒めの献立","en":"Beef and okra kimchi stir-fry menu"},
+{"ja":"鮭のごまちゃんちゃん焼きの献立","en":"Sesame chanchan-yaki salmon menu"},
+{"ja":"冷やしツナ茶漬けの献立","en":"Chilled tuna chazuke menu"},
+{"ja":"鶏ひき肉とわかめのもち麦雑炊の献立","en":"Chicken and wakame barley porridge menu"},
+{"ja":"えのきたっぷり明太パスタの献立","en":"Enoki and spicy cod roe pasta menu"},
+{"ja":"かつおの竜田揚げの献立","en":"Fried bonito menu"},
+{"ja":"ほうれん草のドライカレーの献立","en":"Spinach dry curry menu"}],
+"ing":[
+["Meat",["Chicken","Pork","Beef","Liver","Ground meat","Ham, bacon, sausage"]],
+["Fish and seafood",["Salmon","Mackerel","Horse mackerel","Cod","Yellowtail","Bonito","Tuna","Canned tuna","Swordfish","Sea bream","Smelt","Shrimp","Clams","Oysters","Squid","Octopus","Crab","Mixed seafood","Whitebait, baby sardines","Cod roe","Fish cake, fish sausage"]],
+["Eggs, tofu, beans",["Egg","Tofu","Freeze-dried tofu","Fried tofu","Natto","Okara","Soy milk","Soybeans","Beans","Edamame","Roasted soybean flour"]],
+["Vegetables",["Asparagus","Avocado","Bamboo shoots","Bean sprouts","Bell and green pepper","Bitter melon","Bok choy","Broccoli","Burdock","Cabbage","Carrot","Cauliflower","Celery","Chinese yam","Chrysanthemum greens","Corn","Cucumber","Daikon","Dried daikon","Eggplant","Garlic chives","Green beans","Green onion","Kimchi","Komatsuna","Konjac, shirataki","Leafy greens (unspecified)","Lettuce","Lotus root","Mitsuba","Mizuna","Napa cabbage","Okra","Onion","Pea shoots","Potato","Pumpkin","Spinach","Sweet potato","Taro","Tomato","Turnip","Watercress","Zucchini","Mixed vegetables"]],
+["Mushrooms and seaweed",["Mushrooms","Hijiki","Kombu","Mozuku","Nori, aonori","Wakame, mekabu"]],
+["Rice, noodles, bread",["Rice","Barley","Pasta","Udon","Other noodles","Bread","Fu (wheat gluten)"]],
+["Dairy",["Cheese","Milk, cream","Yogurt"]],
+["Fruit and nuts",["Apple","Blueberry","Kiwi","Lemon","Orange","Pickled plum","Prunes","Strawberry","Mixed fruit","Nuts"]]],
+"recs":[
+{"p":30,"t":"M","ja":"3食野菜の肉野菜炒め","kana":"さんしょく やさいの にくやさい いため","ro":"Sanshoku yasai no nikuyasai itame","en":"Three-color vegetable and meat stir-fry","s":0,"ing":["Mixed vegetables"],"m":0},
+{"p":30,"t":"S","ja":"ひじきとプチトマトのナムル","kana":"ひじきと プチトマトの ナムル","ro":"Hijiki to puchitomato no namuru","en":"Hijiki seaweed and cherry tomato namul (sesame-dressed)","s":0,"ing":["Hijiki","Tomato"],"m":0},
+{"p":30,"t":"G","ja":"雑穀ごはん","kana":"ざっこく ごはん","ro":"Zakkoku gohan","en":"Mixed-grain rice","s":0,"ing":["Rice"],"m":0},
+{"p":31,"t":"G","ja":"シーフードチャーハン","kana":"シーフード チャーハン","ro":"Shīfūdo chāhan","en":"Seafood fried rice","s":0,"ing":["Mixed seafood","Rice"],"m":1},
+{"p":31,"t":"U","ja":"ほうれん草と卵のスープ","kana":"ほうれんそうと たまごの スープ","ro":"Hōrensō to tamago no sūpu","en":"Spinach and egg soup","s":0,"ing":["Spinach","Egg"],"m":1},
+{"p":31,"t":"S","ja":"ブロッコリーのごまマヨサラダ","kana":"ブロッコリーの ごまマヨ サラダ","ro":"Burokkorī no goma-mayo sarada","en":"Broccoli salad with sesame mayo","s":0,"ing":["Broccoli"],"m":1},
+{"p":32,"t":"M","ja":"豚肉とアスパラガスの塩レモン炒め","kana":"ぶたにくと アスパラガスの しおレモン いため","ro":"Butaniku to asuparagasu no shio-remon itame","en":"Pork and asparagus stir-fry with salt and lemon","s":0,"ing":["Pork","Asparagus","Lemon"]},
+{"p":32,"t":"M","ja":"蒸し鶏のねぎみそソース","kana":"むしどりの ねぎみそ ソース","ro":"Mushidori no negi-miso sōsu","en":"Steamed chicken with green onion miso sauce","s":0,"ing":["Chicken","Green onion"]},
+{"p":33,"t":"M","ja":"たらとにらのチゲ鍋風","kana":"たらと にらの チゲなべふう","ro":"Tara to nira no chigenabe-fū","en":"Cod and garlic chives, Korean jjigae hot pot style","s":0,"ing":["Cod","Garlic chives"]},
+{"p":33,"t":"M","ja":"えびとブロッコリーのアヒージョ風炒め","kana":"えびと ブロッコリーの アヒージョふう いため","ro":"Ebi to burokkorī no ahījo-fū itame","en":"Shrimp and broccoli stir-fried in garlic oil, ajillo style","s":0,"ing":["Shrimp","Broccoli"]},
+{"p":34,"t":"S","ja":"オクラのごまおかかあえ","kana":"オクラの ごまおかか あえ","ro":"Okura no goma-okaka ae","en":"Okra dressed with sesame and bonito flakes","s":0,"ing":["Okra"]},
+{"p":34,"t":"S","ja":"ツナとさやいんげんのカレー炒め","kana":"ツナと さやいんげんの カレー いため","ro":"Tsuna to sayaingen no karē itame","en":"Tuna and green bean curry stir-fry","s":0,"ing":["Canned tuna","Green beans"]},
+{"p":35,"t":"S","ja":"トマトときゅうりのしらすあえ","kana":"トマトと きゅうりの しらす あえ","ro":"Tomato to kyūri no shirasu ae","en":"Tomato and cucumber with whitebait","s":0,"ing":["Tomato","Cucumber","Whitebait, baby sardines"]},
+{"p":35,"t":"S","ja":"あさりと春菊の辛子あえ","kana":"あさりと しゅんぎくの からし あえ","ro":"Asari to shungiku no karashi ae","en":"Clams and chrysanthemum greens in mustard dressing","s":0,"ing":["Clams","Chrysanthemum greens"]},
+{"p":35,"t":"S","ja":"小松菜と麩の煮もの","kana":"こまつなと ふの にもの","ro":"Komatsuna to fu no nimono","en":"Simmered komatsuna greens and fu (wheat gluten)","s":0,"ing":["Komatsuna","Fu (wheat gluten)"]},
+{"p":36,"t":"S","ja":"かぼちゃのグリル ヨーグルトソース","kana":"かぼちゃの グリル ヨーグルト ソース","ro":"Kabocha no guriru yōguruto sōsu","en":"Grilled pumpkin with yogurt sauce","s":0,"ing":["Pumpkin","Yogurt"]},
+{"p":36,"t":"S","ja":"ほうれん草ののりあえ","kana":"ほうれんそうの のり あえ","ro":"Hōrensō no nori ae","en":"Spinach dressed with nori","s":0,"ing":["Spinach","Nori, aonori"]},
+{"p":36,"t":"S","ja":"いろいろ野菜のナムル","kana":"いろいろ やさいの ナムル","ro":"Iroiro yasai no namuru","en":"Mixed vegetable namul (sesame-dressed)","s":0,"ing":["Mixed vegetables"]},
+{"p":37,"t":"S","ja":"厚揚げと大根の煮もの","kana":"あつあげと だいこんの にもの","ro":"Atsuage to daikon no nimono","en":"Simmered thick fried tofu and daikon","s":0,"ing":["Fried tofu","Daikon"]},
+{"p":37,"t":"S","ja":"ごぼうのマヨサラダ","kana":"ごぼうの マヨ サラダ","ro":"Gobō no mayo sarada","en":"Burdock root salad with mayo","s":0,"ing":["Burdock"]},
+{"p":37,"t":"S","ja":"焼きまいたけのゆずこしょうあえ","kana":"やき まいたけの ゆずこしょう あえ","ro":"Yaki maitake no yuzu-koshō ae","en":"Grilled maitake mushrooms with yuzu pepper paste","s":0,"ing":["Mushrooms"]},
+{"p":38,"t":"G","ja":"あさりとしょうがの炊き込みごはん","kana":"あさりと しょうがの たきこみ ごはん","ro":"Asari to shōga no takikomi gohan","en":"Rice cooked with clams and ginger","s":0,"ing":["Clams","Rice"]},
+{"p":38,"t":"G","ja":"エスニック風チキンライス","kana":"エスニックふう チキン ライス","ro":"Esunikku-fū chikin raisu","en":"Southeast Asian-style chicken rice","s":0,"ing":["Chicken","Rice"]},
+{"p":39,"t":"G","ja":"焼きたらこの混ぜごはん","kana":"やき たらこの まぜ ごはん","ro":"Yaki tarako no maze gohan","en":"Mixed rice with grilled cod roe","s":0,"ing":["Cod roe","Rice"]},
+{"p":39,"t":"G","ja":"とうもろこしと枝豆の炊き込みごはん","kana":"とうもろこしと えだまめの たきこみ ごはん","ro":"Tōmorokoshi to edamame no takikomi gohan","en":"Rice cooked with corn and edamame","s":0,"ing":["Corn","Edamame","Rice"]},
+{"p":40,"t":"G","ja":"さばときのこの和風パスタ","kana":"さばと きのこの わふう パスタ","ro":"Saba to kinoko no wafū pasuta","en":"Japanese-style pasta with mackerel and mushrooms","s":0,"ing":["Mackerel","Mushrooms","Pasta"]},
+{"p":40,"t":"G","ja":"梅しらすおろしうどん","kana":"うめ しらす おろし うどん","ro":"Ume shirasu oroshi udon","en":"Udon with pickled plum, whitebait and grated daikon","s":0,"ing":["Pickled plum","Whitebait, baby sardines","Daikon","Udon"]},
+{"p":41,"t":"U","ja":"いんげんとあさりのスープ","kana":"いんげんと あさりの スープ","ro":"Ingen to asari no sūpu","en":"Green bean and clam soup","s":0,"ing":["Green beans","Clams"]},
+{"p":41,"t":"U","ja":"トマトとセロリの卵スープ","kana":"トマトと セロリの たまご スープ","ro":"Tomato to serori no tamago sūpu","en":"Tomato and celery egg soup","s":0,"ing":["Tomato","Celery","Egg"]},
+{"p":41,"t":"U","ja":"大根と油揚げのみそ汁","kana":"だいこんと あぶらあげの みそしる","ro":"Daikon to aburaage no misoshiru","en":"Miso soup with daikon and thin fried tofu","s":0,"ing":["Daikon","Fried tofu"]},
+{"p":44,"t":"M","ja":"ぶりのアクアパッツァ","kana":"ぶりの アクアパッツァ","ro":"Buri no akuapattsa","en":"Yellowtail acqua pazza (poached with tomato and herbs)","s":1,"ing":["Yellowtail"],"m":2},
+{"p":44,"t":"S","ja":"アスパラガスのチーズあえ","kana":"アスパラガスの チーズ あえ","ro":"Asuparagasu no chīzu ae","en":"Asparagus tossed with cheese","s":1,"ing":["Asparagus","Cheese"],"m":2},
+{"p":44,"t":"G","ja":"コーンごはん","kana":"コーン ごはん","ro":"Kōn gohan","en":"Corn rice","s":1,"ing":["Corn","Rice"],"m":2},
+{"p":45,"t":"G","ja":"タコライス","kana":"タコ ライス","ro":"Tako raisu","en":"Taco rice (Okinawan rice with taco toppings)","s":1,"ing":["Rice"],"m":3},
+{"p":45,"t":"U","ja":"ベジタブルスープ","kana":"ベジタブル スープ","ro":"Bejitaburu sūpu","en":"Vegetable soup","s":1,"ing":["Mixed vegetables"],"m":3},
+{"p":46,"t":"M","ja":"鶏とチンゲン菜のオイスターソース煮","kana":"とりと チンゲンさいの オイスター ソースに","ro":"Tori to chingensai no oisutā sōsu-ni","en":"Chicken and bok choy simmered in oyster sauce","s":1,"ing":["Chicken","Bok choy"]},
+{"p":46,"t":"M","ja":"牛もも肉の韓国風グリル","kana":"ぎゅうももにくの かんこくふう グリル","ro":"Gyū-momoniku no kankoku-fū guriru","en":"Korean-style grilled beef round","s":1,"ing":["Beef"]},
+{"p":47,"t":"M","ja":"豚ヒレ肉のさっぱりソテー","kana":"ぶたヒレにくの さっぱり ソテー","ro":"Buta-hireniku no sappari sotē","en":"Light sautéed pork tenderloin","s":1,"ing":["Pork"]},
+{"p":47,"t":"M","ja":"キャベツのお好みハンバーグ","kana":"キャベツの おこのみ ハンバーグ","ro":"Kyabetsu no okonomi hanbāgu","en":"Cabbage hamburger steak, okonomiyaki style","s":1,"ing":["Cabbage","Ground meat"]},
+{"p":48,"t":"M","ja":"ねぎま鍋","kana":"ねぎま なべ","ro":"Negima nabe","en":"Negima hot pot (green onion, traditionally with tuna)","s":1,"ing":["Green onion"]},
+{"p":48,"t":"M","ja":"あじのカレームニエル","kana":"あじの カレー ムニエル","ro":"Aji no karē munieru","en":"Horse mackerel meunière with curry","s":1,"ing":["Horse mackerel"]},
+{"p":49,"t":"M","ja":"たいのくずたたき","kana":"たいの くずたたき","ro":"Tai no kuzu-tataki","en":"Sea bream poached in a thin kuzu starch coating","s":1,"ing":["Sea bream"]},
+{"p":49,"t":"M","ja":"えびと厚揚げのチリソース","kana":"えびと あつあげの チリ ソース","ro":"Ebi to atsuage no chiri sōsu","en":"Shrimp and thick fried tofu in chili sauce","s":1,"ing":["Shrimp","Fried tofu"]},
+{"p":50,"t":"S","ja":"ヨーグルトのシーザーサラダ","kana":"ヨーグルトの シーザー サラダ","ro":"Yōguruto no shīzā sarada","en":"Caesar salad with yogurt dressing","s":1,"ing":["Yogurt"]},
+{"p":50,"t":"S","ja":"もずくと長いもの甘酢","kana":"もずくと ながいもの あまず","ro":"Mozuku to nagaimo no amazu","en":"Mozuku seaweed and Chinese yam in sweet vinegar","s":1,"ing":["Mozuku","Chinese yam"]},
+{"p":51,"t":"S","ja":"ズッキーニとトマトのカレー炒め","kana":"ズッキーニと トマトの カレー いため","ro":"Zukkīni to tomato no karē itame","en":"Zucchini and tomato curry stir-fry","s":1,"ing":["Zucchini","Tomato"]},
+{"p":51,"t":"S","ja":"ささみときゅうりのあえもの","kana":"ささみと きゅうりの あえもの","ro":"Sasami to kyūri no aemono","en":"Dressed chicken tenderloin and cucumber","s":1,"ing":["Chicken","Cucumber"]},
+{"p":51,"t":"S","ja":"白菜と桜えびのだしじょうゆあえ","kana":"はくさいと さくらえびの だしじょうゆ あえ","ro":"Hakusai to sakuraebi no dashi-jōyu ae","en":"Napa cabbage and sakura shrimp in dashi soy sauce","s":1,"ing":["Napa cabbage","Shrimp"]},
+{"p":52,"t":"S","ja":"にんじんとりんごのサラダ","kana":"にんじんと りんごの サラダ","ro":"Ninjin to ringo no sarada","en":"Carrot and apple salad","s":1,"ing":["Carrot","Apple"]},
+{"p":52,"t":"S","ja":"ゴーヤのだし煮","kana":"ゴーヤの だしに","ro":"Gōya no dashi-ni","en":"Bitter melon simmered in dashi","s":1,"ing":["Bitter melon"]},
+{"p":52,"t":"S","ja":"かぼちゃのおかかきな粉あえ","kana":"かぼちゃの おかか きなこ あえ","ro":"Kabocha no okaka kinako ae","en":"Pumpkin with bonito flakes and roasted soybean flour","s":1,"ing":["Pumpkin","Roasted soybean flour"]},
+{"p":53,"t":"S","ja":"蒸しなすの塩ナムル","kana":"むし なすの しお ナムル","ro":"Mushi nasu no shio namuru","en":"Steamed eggplant namul with salt and sesame","s":1,"ing":["Eggplant"]},
+{"p":53,"t":"S","ja":"トマトとわかめのしょうが酢","kana":"トマトと わかめの しょうがず","ro":"Tomato to wakame no shōga-zu","en":"Tomato and wakame in ginger vinegar","s":1,"ing":["Tomato","Wakame, mekabu"]},
+{"p":53,"t":"S","ja":"しめじの明太子あえ","kana":"しめじの めんたいこ あえ","ro":"Shimeji no mentaiko ae","en":"Shimeji mushrooms with spicy cod roe","s":1,"ing":["Mushrooms","Cod roe"]},
+{"p":54,"t":"G","ja":"あじときゅうりのちらしずし","kana":"あじと きゅうりの ちらしずし","ro":"Aji to kyūri no chirashizushi","en":"Scattered sushi with horse mackerel and cucumber","s":1,"ing":["Horse mackerel","Cucumber","Rice"]},
+{"p":54,"t":"G","ja":"アスパラとあさりのリゾット","kana":"アスパラと あさりの リゾット","ro":"Asupara to asari no rizotto","en":"Asparagus and clam risotto","s":1,"ing":["Asparagus","Clams","Rice"]},
+{"p":55,"t":"G","ja":"フォー風そうめん","kana":"フォーふう そうめん","ro":"Fō-fū sōmen","en":"Pho-style somen noodles","s":1,"ing":["Other noodles"]},
+{"p":55,"t":"G","ja":"納豆としらすのパスタ","kana":"なっとうと しらすの パスタ","ro":"Nattō to shirasu no pasuta","en":"Pasta with natto and whitebait","s":1,"ing":["Natto","Whitebait, baby sardines","Pasta"]},
+{"p":56,"t":"G","ja":"みつばと焼きしいたけの混ぜごはん","kana":"みつばと やき しいたけの まぜ ごはん","ro":"Mitsuba to yaki shiitake no maze gohan","en":"Mixed rice with mitsuba herb and grilled shiitake","s":1,"ing":["Mitsuba","Mushrooms","Rice"]},
+{"p":56,"t":"G","ja":"青菜のオープントースト","kana":"あおなの オープン トースト","ro":"Aona no ōpun tōsuto","en":"Open toast with leafy greens","s":1,"ing":["Leafy greens (unspecified)","Bread"]},
+{"p":57,"t":"U","ja":"キャベツとトマトのコンソメスープ","kana":"キャベツと トマトの コンソメ スープ","ro":"Kyabetsu to tomato no konsome sūpu","en":"Cabbage and tomato consommé","s":1,"ing":["Cabbage","Tomato"]},
+{"p":57,"t":"U","ja":"かぼちゃの豆乳みそ汁","kana":"かぼちゃの とうにゅう みそしる","ro":"Kabocha no tōnyū misoshiru","en":"Pumpkin miso soup with soy milk","s":1,"ing":["Pumpkin","Soy milk"]},
+{"p":57,"t":"U","ja":"ブロッコリーのカレーミルクスープ","kana":"ブロッコリーの カレー ミルク スープ","ro":"Burokkorī no karē miruku sūpu","en":"Broccoli curry milk soup","s":1,"ing":["Broccoli","Milk, cream"]},
+{"p":60,"t":"M","ja":"牛肉とオクラのキムチ炒め","kana":"ぎゅうにくと オクラの キムチ いため","ro":"Gyūniku to okura no kimuchi itame","en":"Beef and okra kimchi stir-fry","s":2,"ing":["Beef","Okra","Kimchi"],"m":4},
+{"p":60,"t":"S","ja":"レタスとじゃこのサラダ","kana":"レタスと じゃこの サラダ","ro":"Retasu to jako no sarada","en":"Lettuce salad with dried baby sardines","s":2,"ing":["Lettuce","Whitebait, baby sardines"],"m":4},
+{"p":60,"t":"U","ja":"にらのごまスープ","kana":"にらの ごま スープ","ro":"Nira no goma sūpu","en":"Garlic chive and sesame soup","s":2,"ing":["Garlic chives"],"m":4},
+{"p":61,"t":"M","ja":"鮭のごまちゃんちゃん焼き","kana":"さけの ごま ちゃんちゃんやき","ro":"Sake no goma chanchan-yaki","en":"Sesame chanchan-yaki (Hokkaido-style miso salmon with vegetables)","s":2,"ing":["Salmon"],"m":5},
+{"p":61,"t":"S","ja":"切り干し大根と豆苗のさっぱりあえ","kana":"きりぼし だいこんと とうみょうの さっぱり あえ","ro":"Kiriboshi daikon to tōmyō no sappari ae","en":"Light dressed dried daikon and pea shoots","s":2,"ing":["Dried daikon","Pea shoots"],"m":5},
+{"p":61,"t":"G","ja":"もち麦ごはん","kana":"もちむぎ ごはん","ro":"Mochimugi gohan","en":"Rice with sticky barley","s":2,"ing":["Barley","Rice"],"m":5},
+{"p":62,"t":"M","ja":"牛ひき肉と豆のレンジ煮","kana":"ぎゅうひきにくと まめの レンジに","ro":"Gyū-hikiniku to mame no renji-ni","en":"Microwave-simmered ground beef and beans","s":2,"ing":["Beef","Ground meat","Beans"]},
+{"p":62,"t":"M","ja":"鶏ささみの甘酢炒め","kana":"とりささみの あまず いため","ro":"Tori-sasami no amazu itame","en":"Sweet and sour chicken tenderloin stir-fry","s":2,"ing":["Chicken"]},
+{"p":63,"t":"M","ja":"豚肉とエリンギのしょうが焼き","kana":"ぶたにくと エリンギの しょうがやき","ro":"Butaniku to eringi no shōga-yaki","en":"Ginger pork with king oyster mushrooms","s":2,"ing":["Pork","Mushrooms"]},
+{"p":63,"t":"M","ja":"豚バラとキャベツの重ね蒸し","kana":"ぶたバラと キャベツの かさねむし","ro":"Buta-bara to kyabetsu no kasane-mushi","en":"Layered steamed pork belly and cabbage","s":2,"ing":["Pork","Cabbage"]},
+{"p":64,"t":"M","ja":"さばとトマトのオーブン焼き","kana":"さばと トマトの オーブンやき","ro":"Saba to tomato no ōbun-yaki","en":"Oven-baked mackerel and tomato","s":2,"ing":["Mackerel","Tomato"]},
+{"p":64,"t":"M","ja":"まぐろのしょうが焼き","kana":"まぐろの しょうがやき","ro":"Maguro no shōga-yaki","en":"Tuna pan-fried with ginger soy sauce","s":2,"ing":["Tuna"]},
+{"p":65,"t":"M","ja":"鮭のホイル焼き","kana":"さけの ホイルやき","ro":"Sake no hoiru-yaki","en":"Salmon baked in foil","s":2,"ing":["Salmon"]},
+{"p":65,"t":"M","ja":"厚揚げのステーキ","kana":"あつあげの ステーキ","ro":"Atsuage no sutēki","en":"Thick fried tofu steak","s":2,"ing":["Fried tofu"]},
+{"p":66,"t":"S","ja":"アボカドとたこののりあえ","kana":"アボカドと たこの のり あえ","ro":"Abokado to tako no nori ae","en":"Avocado and octopus dressed with nori","s":2,"ing":["Avocado","Octopus","Nori, aonori"]},
+{"p":66,"t":"S","ja":"ズッキーニのツナマヨチーズ焼き","kana":"ズッキーニの ツナマヨ チーズやき","ro":"Zukkīni no tsuna-mayo chīzu-yaki","en":"Zucchini baked with tuna mayo and cheese","s":2,"ing":["Zucchini","Canned tuna","Cheese"]},
+{"p":67,"t":"S","ja":"小松菜と魚肉ソーセージの炒めもの","kana":"こまつなと ぎょにく ソーセージの いためもの","ro":"Komatsuna to gyoniku sōsēji no itamemono","en":"Komatsuna greens and fish sausage stir-fry","s":2,"ing":["Komatsuna","Fish cake, fish sausage"]},
+{"p":67,"t":"S","ja":"もやしとちくわの中華サラダ","kana":"もやしと ちくわの ちゅうか サラダ","ro":"Moyashi to chikuwa no chūka sarada","en":"Chinese-style bean sprout and chikuwa fish cake salad","s":2,"ing":["Bean sprouts","Fish cake, fish sausage"]},
+{"p":67,"t":"S","ja":"にんじんと明太子のマヨしょうゆあえ","kana":"にんじんと めんたいこの マヨしょうゆ あえ","ro":"Ninjin to mentaiko no mayo-shōyu ae","en":"Carrot and spicy cod roe in soy mayo","s":2,"ing":["Carrot","Cod roe"]},
+{"p":68,"t":"S","ja":"ペペロンキャベツ","kana":"ペペロン キャベツ","ro":"Peperon kyabetsu","en":"Cabbage with garlic and chili, peperoncino style","s":2,"ing":["Cabbage"]},
+{"p":68,"t":"S","ja":"ピーマンの焼き浸し","kana":"ピーマンの やきびたし","ro":"Pīman no yaki-bitashi","en":"Grilled green peppers steeped in dashi","s":2,"ing":["Bell and green pepper"]},
+{"p":68,"t":"S","ja":"チンゲン菜の卵とじ","kana":"チンゲンさいの たまごとじ","ro":"Chingensai no tamago-toji","en":"Bok choy bound with soft egg","s":2,"ing":["Bok choy","Egg"]},
+{"p":69,"t":"S","ja":"豆苗とえのきの煮浸し","kana":"とうみょうと えのきの にびたし","ro":"Tōmyō to enoki no ni-bitashi","en":"Pea shoots and enoki simmered in dashi","s":2,"ing":["Pea shoots","Mushrooms"]},
+{"p":69,"t":"S","ja":"たけのこのキムチ炒め","kana":"たけのこの キムチ いため","ro":"Takenoko no kimuchi itame","en":"Bamboo shoot kimchi stir-fry","s":2,"ing":["Bamboo shoots","Kimchi"]},
+{"p":69,"t":"S","ja":"焼きかぶのドレッシングあえ","kana":"やき かぶの ドレッシング あえ","ro":"Yaki kabu no doresshingu ae","en":"Grilled turnips tossed in dressing","s":2,"ing":["Turnip"]},
+{"p":70,"t":"G","ja":"かんたんビビンバ","kana":"かんたん ビビンバ","ro":"Kantan bibinba","en":"Easy bibimbap","s":2,"ing":["Rice"]},
+{"p":70,"t":"G","ja":"玄米ひじきリゾット","kana":"げんまい ひじき リゾット","ro":"Genmai hijiki rizotto","en":"Brown rice and hijiki risotto","s":2,"ing":["Rice","Hijiki"]},
+{"p":71,"t":"G","ja":"豚しゃぶサラダうどん","kana":"ぶたしゃぶ サラダ うどん","ro":"Buta-shabu sarada udon","en":"Udon salad with pork shabu-shabu","s":2,"ing":["Pork","Udon"]},
+{"p":71,"t":"G","ja":"ジェノバ風青のりパスタ","kana":"ジェノバふう あおのり パスタ","ro":"Jenoba-fū aonori pasuta","en":"Genovese-style pasta with aonori seaweed","s":2,"ing":["Nori, aonori","Pasta"]},
+{"p":72,"t":"G","ja":"ごま鮭混ぜおにぎり","kana":"ごま さけ まぜ おにぎり","ro":"Goma sake maze onigiri","en":"Sesame salmon rice balls","s":2,"ing":["Salmon","Rice"]},
+{"p":72,"t":"G","ja":"じゃこマヨトースト","kana":"じゃこ マヨ トースト","ro":"Jako mayo tōsuto","en":"Toast with dried baby sardines and mayo","s":2,"ing":["Whitebait, baby sardines","Bread"]},
+{"p":73,"t":"U","ja":"キャベツとウインナーのトマトスープ","kana":"キャベツと ウインナーの トマト スープ","ro":"Kyabetsu to uinnā no tomato sūpu","en":"Cabbage and sausage tomato soup","s":2,"ing":["Cabbage","Ham, bacon, sausage","Tomato"]},
+{"p":73,"t":"U","ja":"わかめと桜えびのスープ","kana":"わかめと さくらえびの スープ","ro":"Wakame to sakuraebi no sūpu","en":"Wakame and sakura shrimp soup","s":2,"ing":["Wakame, mekabu","Shrimp"]},
+{"p":73,"t":"U","ja":"レタスとしょうがのみそ汁","kana":"レタスと しょうがの みそしる","ro":"Retasu to shōga no misoshiru","en":"Miso soup with lettuce and ginger","s":2,"ing":["Lettuce"]},
+{"p":74,"t":"D","ja":"かぼちゃヨーグルトアイス","kana":"かぼちゃ ヨーグルト アイス","ro":"Kabocha yōguruto aisu","en":"Pumpkin yogurt ice cream","s":3,"ing":["Pumpkin","Yogurt"],"nd":1},
+{"p":74,"t":"D","ja":"まるごとトマトのコンポート","kana":"まるごと トマトの コンポート","ro":"Marugoto tomato no konpōto","en":"Whole tomato compote","s":3,"ing":["Tomato"],"nd":1},
+{"p":75,"t":"D","ja":"はちみつしょうが寒天","kana":"はちみつ しょうが かんてん","ro":"Hachimitsu shōga kanten","en":"Honey ginger agar jelly","s":3,"ing":[],"nd":1},
+{"p":75,"t":"D","ja":"フルーツ白玉","kana":"フルーツ しらたま","ro":"Furūtsu shiratama","en":"Rice flour dumplings with fruit","s":3,"ing":["Mixed fruit"],"nd":1},
+{"p":76,"t":"D","ja":"ナッツとおからのパンケーキ","kana":"ナッツと おからの パンケーキ","ro":"Nattsu to okara no pankēki","en":"Nut and okara (soy pulp) pancakes","s":3,"ing":["Nuts","Okara"],"nd":1},
+{"p":76,"t":"D","ja":"ブルーベリーヨーグルトケーキ","kana":"ブルーベリー ヨーグルト ケーキ","ro":"Burūberī yōguruto kēki","en":"Blueberry yogurt cake","s":3,"ing":["Blueberry","Yogurt"],"nd":1},
+{"p":78,"t":"K","ja":"牛肉とズッキーニ、パプリカのスタミナ炒め","kana":"ぎゅうにくと ズッキーニ、 パプリカの スタミナ いため","ro":"Gyūniku to zukkīni, papurika no sutamina itame","en":"Hearty \"stamina\" stir-fry of beef, zucchini and bell pepper","s":4,"ing":["Beef","Zucchini","Bell and green pepper"]},
+{"p":78,"t":"K","ja":"鶏ささみのチーズガーリックピカタ","kana":"とりささみの チーズ ガーリック ピカタ","ro":"Tori-sasami no chīzu gārikku pikata","en":"Chicken tenderloin piccata with cheese and garlic","s":4,"ing":["Chicken","Cheese"]},
+{"p":79,"t":"K","ja":"豚肉とれんこんの甘辛炒め","kana":"ぶたにくと れんこんの あまから いため","ro":"Butaniku to renkon no amakara itame","en":"Sweet and savory pork and lotus root stir-fry","s":4,"ing":["Pork","Lotus root"]},
+{"p":79,"t":"K","ja":"豚肉と豆のトマト煮","kana":"ぶたにくと まめの トマトに","ro":"Butaniku to mame no tomato-ni","en":"Pork and beans simmered in tomato","s":4,"ing":["Pork","Beans","Tomato"]},
+{"p":80,"t":"K","ja":"めかじきのハーブパン粉焼き","kana":"めかじきの ハーブ パンこやき","ro":"Mekajiki no hābu panko-yaki","en":"Swordfish baked with herb breadcrumbs","s":5,"ing":["Swordfish"]},
+{"p":80,"t":"K","ja":"あじのねぎみそ焼き","kana":"あじの ねぎみそやき","ro":"Aji no negi-miso-yaki","en":"Horse mackerel grilled with green onion miso","s":5,"ing":["Horse mackerel","Green onion"]},
+{"p":81,"t":"K","ja":"鮭と大根の煮もの","kana":"さけと だいこんの にもの","ro":"Sake to daikon no nimono","en":"Simmered salmon and daikon","s":5,"ing":["Salmon","Daikon"]},
+{"p":81,"t":"K","ja":"たらと豆苗のレンジ蒸し","kana":"たらと とうみょうの レンジむし","ro":"Tara to tōmyō no renji-mushi","en":"Microwave-steamed cod and pea shoots","s":5,"ing":["Cod","Pea shoots"]},
+{"p":82,"t":"K","ja":"油揚げの納豆キャベツ詰め","kana":"あぶらあげの なっとう キャベツづめ","ro":"Aburaage no nattō kyabetsu-zume","en":"Fried tofu pouches stuffed with natto and cabbage","s":6,"ing":["Fried tofu","Natto","Cabbage"]},
+{"p":82,"t":"K","ja":"パプリカとひよこ豆のマリネ","kana":"パプリカと ひよこまめの マリネ","ro":"Papurika to hiyokomame no marine","en":"Marinated bell peppers and chickpeas","s":6,"ing":["Bell and green pepper","Beans"]},
+{"p":83,"t":"K","ja":"そら豆とベーコンのバターじょうゆ炒め","kana":"そらまめと ベーコンの バターじょうゆ いため","ro":"Soramame to bēkon no batā-jōyu itame","en":"Fava beans and bacon fried in butter soy sauce","s":6,"ing":["Beans","Ham, bacon, sausage"]},
+{"p":83,"t":"K","ja":"厚揚げの中華野菜あんかけ","kana":"あつあげの ちゅうか やさい あんかけ","ro":"Atsuage no chūka yasai ankake","en":"Thick fried tofu with Chinese-style vegetable sauce","s":6,"ing":["Fried tofu","Mixed vegetables"]},
+{"p":84,"t":"K","ja":"春菊の牛肉巻き","kana":"しゅんぎくの ぎゅうにくまき","ro":"Shungiku no gyūniku-maki","en":"Beef-wrapped chrysanthemum greens","s":7,"ing":["Chrysanthemum greens","Beef"]},
+{"p":84,"t":"K","ja":"豚肉と枝豆のジンジャー炒め","kana":"ぶたにくと えだまめの ジンジャー いため","ro":"Butaniku to edamame no jinjā itame","en":"Pork and edamame ginger stir-fry","s":7,"ing":["Pork","Edamame"]},
+{"p":85,"t":"K","ja":"ぶりの回鍋肉風","kana":"ぶりの ホイコーローふう","ro":"Buri no hoikōrō-fū","en":"Yellowtail cooked like twice-cooked pork (hoikoro style)","s":7,"ing":["Yellowtail"]},
+{"p":85,"t":"K","ja":"かつおとブロッコリーのガリバタ炒め","kana":"かつおと ブロッコリーの ガリバタ いため","ro":"Katsuo to burokkorī no garibata itame","en":"Bonito and broccoli fried in garlic butter","s":7,"ing":["Bonito","Broccoli"]},
+{"p":86,"t":"K","ja":"麻婆かぶ","kana":"マーボー かぶ","ro":"Mābō kabu","en":"Mapo turnips","s":7,"ing":["Turnip"]},
+{"p":86,"t":"K","ja":"にらとあさりのチヂミ","kana":"にらと あさりの チヂミ","ro":"Nira to asari no chijimi","en":"Korean pancake with garlic chives and clams","s":7,"ing":["Garlic chives","Clams"]},
+{"p":87,"t":"K","ja":"小松菜ときくらげの中華炒め","kana":"こまつなと きくらげの ちゅうか いため","ro":"Komatsuna to kikurage no chūka itame","en":"Chinese-style komatsuna and wood ear mushroom stir-fry","s":7,"ing":["Komatsuna","Mushrooms"]},
+{"p":87,"t":"K","ja":"和風コールスロー","kana":"わふう コールスロー","ro":"Wafū kōrusurō","en":"Japanese-style coleslaw","s":7,"ing":["Cabbage"]},
+{"p":88,"t":"K","ja":"ししゃもの南蛮漬け","kana":"ししゃもの なんばんづけ","ro":"Shishamo no nanban-zuke","en":"Fried smelt marinated in sweet vinegar","s":8,"ing":["Smelt"]},
+{"p":88,"t":"K","ja":"小松菜とツナのサラダ","kana":"こまつなと ツナの サラダ","ro":"Komatsuna to tsuna no sarada","en":"Komatsuna and tuna salad","s":8,"ing":["Komatsuna","Canned tuna"]},
+{"p":89,"t":"K","ja":"じゃこ入り切り干し大根の煮もの","kana":"じゃこいり きりぼし だいこんの にもの","ro":"Jako-iri kiriboshi daikon no nimono","en":"Simmered dried daikon with baby sardines","s":8,"ing":["Whitebait, baby sardines","Dried daikon"]},
+{"p":89,"t":"K","ja":"里いもと桜えびのクリームチーズあえ","kana":"さといもと さくらえびの クリーム チーズ あえ","ro":"Satoimo to sakuraebi no kurīmu chīzu ae","en":"Taro and sakura shrimp with cream cheese","s":8,"ing":["Taro","Shrimp","Cheese"]},
+{"p":90,"t":"K","ja":"トマトとオレンジのさっぱりサラダ","kana":"トマトと オレンジの さっぱり サラダ","ro":"Tomato to orenji no sappari sarada","en":"Refreshing tomato and orange salad","s":9,"ing":["Tomato","Orange"]},
+{"p":90,"t":"K","ja":"ブロッコリーののりドレびたし","kana":"ブロッコリーの のりドレびたし","ro":"Burokkorī no nori-dore-bitashi","en":"Broccoli steeped in nori dressing","s":9,"ing":["Broccoli","Nori, aonori"]},
+{"p":91,"t":"K","ja":"2色パプリカのマリネ","kana":"にしょく パプリカの マリネ","ro":"Nishoku papurika no marine","en":"Two-color bell pepper marinade","s":9,"ing":["Bell and green pepper"]},
+{"p":91,"t":"K","ja":"じゃがいもとベーコンの洋風きんぴら","kana":"じゃがいもと ベーコンの ようふう きんぴら","ro":"Jagaimo to bēkon no yōfū kinpira","en":"Western-style kinpira (sautéed strips) of potato and bacon","s":9,"ing":["Potato","Ham, bacon, sausage"]},
+{"p":92,"t":"K","ja":"きのことれんこんのピクルス","kana":"きのこと れんこんの ピクルス","ro":"Kinoko to renkon no pikurusu","en":"Pickled mushrooms and lotus root","s":10,"ing":["Mushrooms","Lotus root"]},
+{"p":92,"t":"K","ja":"ごぼうの青のりまぶし","kana":"ごぼうの あおのり まぶし","ro":"Gobō no aonori mabushi","en":"Burdock root coated in aonori seaweed","s":10,"ing":["Burdock","Nori, aonori"]},
+{"p":93,"t":"K","ja":"にんじんとこんにゃくのピリ辛炒め煮","kana":"にんじんと こんにゃくの ピリから いために","ro":"Ninjin to konnyaku no pirikara itame-ni","en":"Spicy braised carrot and konjac","s":10,"ing":["Carrot","Konjac, shirataki"]},
+{"p":93,"t":"K","ja":"ひじき煮","kana":"ひじきに","ro":"Hijiki-ni","en":"Simmered hijiki seaweed","s":10,"ing":["Hijiki"]},
+{"p":94,"t":"S","ja":"かんたんバンバンジー風サラダ","kana":"かんたん バンバンジーふう サラダ","ro":"Kantan banbanjī-fū sarada","en":"Easy bang bang chicken-style salad","s":11,"ing":[],"nd":1},
+{"p":94,"t":"S","ja":"巣ごもりチーズエッグ","kana":"すごもり チーズ エッグ","ro":"Sugomori chīzu eggu","en":"Cheesy egg in a nest","s":11,"ing":["Cheese","Egg"],"nd":1},
+{"p":95,"t":"G","ja":"お手軽クロックムッシュ","kana":"おてがる クロック ムッシュ","ro":"Otegaru kurokku musshu","en":"Easy croque monsieur","s":11,"ing":["Bread"],"nd":1},
+{"p":95,"t":"S","ja":"ポテたまグラタン","kana":"ポテたま グラタン","ro":"Pote-tama guratan","en":"Potato and egg gratin","s":11,"ing":["Potato","Egg"],"nd":1},
+{"p":95,"t":"G","ja":"冷やしトマトさばうどん","kana":"ひやし トマト さば うどん","ro":"Hiyashi tomato saba udon","en":"Chilled udon with tomato and mackerel","s":11,"ing":["Tomato","Mackerel","Udon"],"nd":1},
+{"p":97,"t":"S","ja":"ハムとレタスのマヨサラダ","kana":"ハムと レタスの マヨ サラダ","ro":"Hamu to retasu no mayo sarada","en":"Ham and lettuce mayo salad","s":12,"ing":["Ham, bacon, sausage","Lettuce"],"nd":1},
+{"p":97,"t":"S","ja":"魚肉ソーセージともやしのペッパー炒め","kana":"ぎょにく ソーセージと もやしの ペッパー いため","ro":"Gyoniku sōsēji to moyashi no peppā itame","en":"Peppery fish sausage and bean sprout stir-fry","s":12,"ing":["Fish cake, fish sausage","Bean sprouts"],"nd":1},
+{"p":97,"t":"S","ja":"桜えびと小松菜の卵焼き","kana":"さくらえびと こまつなの たまごやき","ro":"Sakuraebi to komatsuna no tamago-yaki","en":"Rolled omelet with sakura shrimp and komatsuna","s":12,"ing":["Shrimp","Komatsuna","Egg"],"nd":1},
+{"p":98,"t":"S","ja":"卵とほうれん草のソテー","kana":"たまごと ほうれんそうの ソテー","ro":"Tamago to hōrensō no sotē","en":"Sautéed egg and spinach","s":12,"ing":["Egg","Spinach"],"nd":1},
+{"p":98,"t":"S","ja":"ウインナーとピーマンのナポリ炒め","kana":"ウインナーと ピーマンの ナポリ いため","ro":"Uinnā to pīman no napori itame","en":"Sausage and green pepper in ketchup, Napolitan style","s":12,"ing":["Ham, bacon, sausage","Bell and green pepper"],"nd":1},
+{"p":98,"t":"S","ja":"ツナとブロッコリーのオーロラサラダ","kana":"ツナと ブロッコリーの オーロラ サラダ","ro":"Tsuna to burokkorī no ōrora sarada","en":"Tuna and broccoli salad with ketchup mayo","s":12,"ing":["Canned tuna","Broccoli"],"nd":1},
+{"p":101,"t":"G","ja":"冷やしツナ茶漬け","kana":"ひやし ツナ ちゃづけ","ro":"Hiyashi tsuna chazuke","en":"Chilled tuna chazuke (rice in tea or broth)","s":13,"ing":["Canned tuna","Rice"],"m":6},
+{"p":101,"t":"S","ja":"水菜としらすのレモンサラダ","kana":"みずなと しらすの レモン サラダ","ro":"Mizuna to shirasu no remon sarada","en":"Mizuna and whitebait lemon salad","s":13,"ing":["Mizuna","Whitebait, baby sardines","Lemon"],"m":6},
+{"p":102,"t":"M","ja":"豚の冷しゃぶ梅だれかけ","kana":"ぶたの れいしゃぶ うめだれかけ","ro":"Buta no reishabu ume-dare-kake","en":"Chilled pork shabu-shabu with plum sauce","s":13,"ing":["Pork","Pickled plum"]},
+{"p":102,"t":"M","ja":"卵とツナともやしのさっぱり炒め","kana":"たまごと ツナと もやしの さっぱり いため","ro":"Tamago to tsuna to moyashi no sappari itame","en":"Light egg, tuna and bean sprout stir-fry","s":13,"ing":["Egg","Canned tuna","Bean sprouts"]},
+{"p":103,"t":"M","ja":"鮭とキャベツのレモン蒸し","kana":"さけと キャベツの レモンむし","ro":"Sake to kyabetsu no remon-mushi","en":"Lemon-steamed salmon and cabbage","s":13,"ing":["Salmon","Cabbage","Lemon"]},
+{"p":103,"t":"M","ja":"豆腐とあさりのしょうが炒め","kana":"とうふと あさりの しょうが いため","ro":"Tōfu to asari no shōga itame","en":"Tofu and clam ginger stir-fry","s":13,"ing":["Tofu","Clams"]},
+{"p":104,"t":"S","ja":"プチトマトのフローズンマリネ","kana":"プチトマトの フローズン マリネ","ro":"Puchitomato no furōzun marine","en":"Frozen marinated cherry tomatoes","s":13,"ing":["Tomato"]},
+{"p":104,"t":"S","ja":"カリフラワーと玉ねぎのピクルス","kana":"カリフラワーと たまねぎの ピクルス","ro":"Karifurawā to tamanegi no pikurusu","en":"Pickled cauliflower and onion","s":13,"ing":["Cauliflower","Onion"]},
+{"p":105,"t":"S","ja":"塩昆布のポテトサラダ","kana":"しおこんぶの ポテト サラダ","ro":"Shio-konbu no poteto sarada","en":"Potato salad with salted kombu","s":13,"ing":["Kombu","Potato"]},
+{"p":105,"t":"S","ja":"きゅうりとパプリカのヨーグルトサラダ","kana":"きゅうりと パプリカの ヨーグルト サラダ","ro":"Kyūri to papurika no yōguruto sarada","en":"Cucumber and bell pepper yogurt salad","s":13,"ing":["Cucumber","Bell and green pepper","Yogurt"]},
+{"p":105,"t":"S","ja":"長いもの梅肉あえ","kana":"ながいもの ばいにく あえ","ro":"Nagaimo no bainiku ae","en":"Chinese yam with plum paste","s":13,"ing":["Chinese yam","Pickled plum"]},
+{"p":106,"t":"G","ja":"梅たぬきおにぎり","kana":"うめ たぬき おにぎり","ro":"Ume tanuki onigiri","en":"Rice balls with pickled plum and tempura bits","s":13,"ing":["Pickled plum","Rice"]},
+{"p":106,"t":"G","ja":"しらすのっけごはん","kana":"しらすの のっけ ごはん","ro":"Shirasu no nokke gohan","en":"Rice topped with whitebait","s":13,"ing":["Whitebait, baby sardines","Rice"]},
+{"p":107,"t":"G","ja":"かぶとはんぺんの中華がゆ","kana":"かぶと はんぺんの ちゅうかがゆ","ro":"Kabu to hanpen no chūka-gayu","en":"Chinese-style rice porridge with turnip and hanpen fish cake","s":13,"ing":["Turnip","Fish cake, fish sausage","Rice"]},
+{"p":107,"t":"G","ja":"ごまだれツナうどん","kana":"ごまだれ ツナ うどん","ro":"Goma-dare tsuna udon","en":"Tuna udon with sesame sauce","s":13,"ing":["Canned tuna","Udon"]},
+{"p":108,"t":"U","ja":"なめこみぞれ汁","kana":"なめこ みぞれじる","ro":"Nameko mizore-jiru","en":"Nameko mushroom soup with grated daikon","s":13,"ing":["Mushrooms","Daikon"]},
+{"p":108,"t":"U","ja":"かにかまとくずし豆腐のスープ","kana":"かにかまと くずしどうふの スープ","ro":"Kanikama to kuzushi-dōfu no sūpu","en":"Crab stick and crumbled tofu soup","s":13,"ing":["Crab","Tofu"]},
+{"p":109,"t":"U","ja":"オクラのサンラータン","kana":"オクラの サンラータン","ro":"Okura no sanrātan","en":"Hot and sour soup with okra","s":13,"ing":["Okra"]},
+{"p":109,"t":"U","ja":"冷製コーンスープ","kana":"れいせい コーン スープ","ro":"Reisei kōn sūpu","en":"Chilled corn soup","s":13,"ing":["Corn"]},
+{"p":109,"t":"U","ja":"とろろ昆布入りかきたま汁","kana":"とろろ こんぶいり かきたまじる","ro":"Tororo konbu-iri kakitama-jiru","en":"Egg drop soup with shredded kombu","s":13,"ing":["Kombu","Egg"]},
+{"p":111,"t":"G","ja":"鶏ひき肉とわかめのもち麦雑炊","kana":"とりひきにくと わかめの もちむぎ ぞうすい","ro":"Tori-hikiniku to wakame no mochimugi zōsui","en":"Barley porridge with ground chicken and wakame","s":14,"ing":["Chicken","Ground meat","Wakame, mekabu","Barley","Rice"],"m":7},
+{"p":111,"t":"S","ja":"ひらひらにんじんのごまあえ","kana":"ひらひら にんじんの ごま あえ","ro":"Hirahira ninjin no goma ae","en":"Carrot ribbons in sesame dressing","s":14,"ing":["Carrot"],"m":7},
+{"p":112,"t":"M","ja":"蒸し鶏のねぎ塩レモンがけ","kana":"むしどりの ねぎしお レモンがけ","ro":"Mushidori no negi-shio remon-gake","en":"Steamed chicken with salty green onion and lemon","s":14,"ing":["Chicken","Green onion","Lemon"]},
+{"p":112,"t":"M","ja":"海鮮八宝菜","kana":"かいせん はっぽうさい","ro":"Kaisen happōsai","en":"Seafood happosai (Chinese-style stir-fry in thick sauce)","s":14,"ing":["Mixed seafood"]},
+{"p":113,"t":"M","ja":"たらのムニエル ブロッコリーソース","kana":"たらの ムニエル ブロッコリー ソース","ro":"Tara no munieru burokkorī sōsu","en":"Cod meunière with broccoli sauce","s":14,"ing":["Cod","Broccoli"]},
+{"p":113,"t":"M","ja":"豆腐とれんこんのつくね","kana":"とうふと れんこんの つくね","ro":"Tōfu to renkon no tsukune","en":"Tofu and lotus root patties","s":14,"ing":["Tofu","Lotus root"]},
+{"p":114,"t":"S","ja":"小松菜の辛子酢あえ","kana":"こまつなの からしず あえ","ro":"Komatsuna no karashi-zu ae","en":"Komatsuna in mustard vinegar","s":14,"ing":["Komatsuna"]},
+{"p":114,"t":"S","ja":"おからのポテサラ風","kana":"おからの ポテサラふう","ro":"Okara no potesara-fū","en":"Okara (soy pulp) in the style of potato salad","s":14,"ing":["Okara"]},
+{"p":115,"t":"S","ja":"アスパラと玉ねぎのマスタードサラダ","kana":"アスパラと たまねぎの マスタード サラダ","ro":"Asupara to tamanegi no masutādo sarada","en":"Asparagus and onion mustard salad","s":14,"ing":["Asparagus","Onion"]},
+{"p":115,"t":"S","ja":"たたききゅうりの梅あえ","kana":"たたき きゅうりの うめ あえ","ro":"Tataki kyūri no ume ae","en":"Smashed cucumber with pickled plum","s":14,"ing":["Cucumber","Pickled plum"]},
+{"p":115,"t":"S","ja":"レタスとトマトの炒めもの","kana":"レタスと トマトの いためもの","ro":"Retasu to tomato no itamemono","en":"Lettuce and tomato stir-fry","s":14,"ing":["Lettuce","Tomato"]},
+{"p":116,"t":"S","ja":"ごぼうと糸こんにゃくのきんぴら","kana":"ごぼうと いとこんにゃくの きんぴら","ro":"Gobō to ito-konnyaku no kinpira","en":"Kinpira (sautéed strips) of burdock and konjac noodles","s":14,"ing":["Burdock","Konjac, shirataki"]},
+{"p":116,"t":"S","ja":"キャロットラペ","kana":"キャロット ラペ","ro":"Kyarotto rapé","en":"French grated carrot salad","s":14,"ing":["Carrot"]},
+{"p":116,"t":"S","ja":"きくらげの卵炒め","kana":"きくらげの たまご いため","ro":"Kikurage no tamago itame","en":"Wood ear mushroom and egg stir-fry","s":14,"ing":["Mushrooms","Egg"]},
+{"p":117,"t":"S","ja":"しめじとめかぶのあえもの","kana":"しめじと めかぶの あえもの","ro":"Shimeji to mekabu no aemono","en":"Dressed shimeji mushrooms and mekabu seaweed","s":14,"ing":["Mushrooms","Wakame, mekabu"]},
+{"p":117,"t":"S","ja":"ひじきとピーマンのじゃこ炒め","kana":"ひじきと ピーマンの じゃこ いため","ro":"Hijiki to pīman no jako itame","en":"Hijiki, green pepper and baby sardine stir-fry","s":14,"ing":["Hijiki","Bell and green pepper","Whitebait, baby sardines"]},
+{"p":117,"t":"S","ja":"切り干し大根のピリ辛あえ","kana":"きりぼし だいこんの ピリから あえ","ro":"Kiriboshi daikon no pirikara ae","en":"Spicy dressed dried daikon","s":14,"ing":["Dried daikon"]},
+{"p":118,"t":"G","ja":"ささみときのこのあんかけそば","kana":"ささみと きのこの あんかけ そば","ro":"Sasami to kinoko no ankake soba","en":"Noodles with chicken tenderloin and mushrooms in thick sauce","s":14,"ing":["Chicken","Mushrooms","Other noodles"]},
+{"p":118,"t":"G","ja":"しらたきときのこの五目ごはん","kana":"しらたきと きのこの ごもく ごはん","ro":"Shirataki to kinoko no gomoku gohan","en":"Mixed rice with shirataki and mushrooms","s":14,"ing":["Konjac, shirataki","Mushrooms","Rice"]},
+{"p":119,"t":"U","ja":"きのこのカレースープ","kana":"きのこの カレー スープ","ro":"Kinoko no karē sūpu","en":"Mushroom curry soup","s":14,"ing":["Mushrooms"]},
+{"p":119,"t":"U","ja":"にらたまみそ汁","kana":"にらたま みそしる","ro":"Nira-tama misoshiru","en":"Miso soup with garlic chives and egg","s":14,"ing":["Garlic chives","Egg"]},
+{"p":119,"t":"U","ja":"大豆ととうもろこしのスープ","kana":"だいずと とうもろこしの スープ","ro":"Daizu to tōmorokoshi no sūpu","en":"Soybean and corn soup","s":14,"ing":["Soybeans","Corn"]},
+{"p":121,"t":"G","ja":"えのきたっぷり明太パスタ","kana":"えのき たっぷり めんたい パスタ","ro":"Enoki tappuri mentai pasuta","en":"Spicy cod roe pasta with plenty of enoki","s":15,"ing":["Mushrooms","Cod roe","Pasta"],"m":8},
+{"p":121,"t":"S","ja":"野菜とツナのイタリアンサラダ","kana":"やさいと ツナの イタリアン サラダ","ro":"Yasai to tsuna no itarian sarada","en":"Italian vegetable and tuna salad","s":15,"ing":["Mixed vegetables","Canned tuna"],"m":8},
+{"p":121,"t":"D","ja":"きなこヨーグルト","kana":"きなこ ヨーグルト","ro":"Kinako yōguruto","en":"Yogurt with roasted soybean flour","s":15,"ing":["Roasted soybean flour","Yogurt"],"m":8},
+{"p":122,"t":"M","ja":"牛肉としらたきのチャプチェ","kana":"ぎゅうにくと しらたきの チャプチェ","ro":"Gyūniku to shirataki no chapuche","en":"Japchae with beef and shirataki noodles","s":15,"ing":["Beef","Konjac, shirataki"]},
+{"p":122,"t":"M","ja":"鶏肉とプルーンのトマト煮","kana":"とりにくと プルーンの トマトに","ro":"Toriniku to purūn no tomato-ni","en":"Chicken and prunes simmered in tomato","s":15,"ing":["Chicken","Prunes","Tomato"]},
+{"p":123,"t":"M","ja":"ロールキャベツ風肉だんご","kana":"ロール キャベツふう にくだんご","ro":"Rōru kyabetsu-fū nikudango","en":"Meatballs in the style of cabbage rolls","s":15,"ing":["Cabbage","Ground meat"]},
+{"p":123,"t":"M","ja":"豆腐のかに玉あんかけ","kana":"とうふの かにたま あんかけ","ro":"Tōfu no kani-tama ankake","en":"Tofu topped with a thick crab and egg sauce","s":15,"ing":["Tofu","Crab","Egg"]},
+{"p":124,"t":"S","ja":"さつまいもとベーコンのサラダ","kana":"さつまいもと ベーコンの サラダ","ro":"Satsumaimo to bēkon no sarada","en":"Sweet potato and bacon salad","s":15,"ing":["Sweet potato","Ham, bacon, sausage"]},
+{"p":124,"t":"S","ja":"五目豆","kana":"ごもくまめ","ro":"Gomoku-mame","en":"Soybeans simmered with mixed vegetables","s":15,"ing":["Soybeans"]},
+{"p":125,"t":"S","ja":"ほうれん草のクリーム煮","kana":"ほうれんそうの クリームに","ro":"Hōrensō no kurīmu-ni","en":"Creamed spinach","s":15,"ing":["Spinach","Milk, cream"]},
+{"p":125,"t":"S","ja":"きのこの和風マリネ","kana":"きのこの わふう マリネ","ro":"Kinoko no wafū marine","en":"Japanese-style marinated mushrooms","s":15,"ing":["Mushrooms"]},
+{"p":125,"t":"S","ja":"しいたけと麩の煮もの","kana":"しいたけと ふの にもの","ro":"Shiitake to fu no nimono","en":"Simmered shiitake and fu (wheat gluten)","s":15,"ing":["Mushrooms","Fu (wheat gluten)"]},
+{"p":126,"t":"S","ja":"いんげんときのこの塩昆布炒め","kana":"いんげんと きのこの しおこんぶ いため","ro":"Ingen to kinoko no shio-konbu itame","en":"Green beans and mushrooms fried with salted kombu","s":15,"ing":["Green beans","Mushrooms","Kombu"]},
+{"p":126,"t":"S","ja":"キャベツとミックスビーンズのサラダ","kana":"キャベツと ミックス ビーンズの サラダ","ro":"Kyabetsu to mikkusu bīnzu no sarada","en":"Cabbage and mixed bean salad","s":15,"ing":["Cabbage","Beans"]},
+{"p":126,"t":"S","ja":"れんこんと枝豆のペペロン炒め","kana":"れんこんと えだまめの ペペロン いため","ro":"Renkon to edamame no peperon itame","en":"Lotus root and edamame with garlic and chili","s":15,"ing":["Lotus root","Edamame"]},
+{"p":127,"t":"S","ja":"ごぼうとちくわの梅風味あえ","kana":"ごぼうと ちくわの うめふうみ あえ","ro":"Gobō to chikuwa no ume-fūmi ae","en":"Burdock and chikuwa fish cake with plum dressing","s":15,"ing":["Burdock","Fish cake, fish sausage","Pickled plum"]},
+{"p":127,"t":"S","ja":"おから煮","kana":"おからに","ro":"Okara-ni","en":"Simmered okara (soy pulp)","s":15,"ing":["Okara"]},
+{"p":127,"t":"S","ja":"切り干し大根のコールスロー","kana":"きりぼし だいこんの コールスロー","ro":"Kiriboshi daikon no kōrusurō","en":"Dried daikon coleslaw","s":15,"ing":["Dried daikon"]},
+{"p":128,"t":"G","ja":"きのこのかき玉うどん","kana":"きのこの かきたま うどん","ro":"Kinoko no kakitama udon","en":"Egg drop udon with mushrooms","s":15,"ing":["Mushrooms","Egg","Udon"]},
+{"p":128,"t":"G","ja":"根菜とひじきの混ぜごはん","kana":"こんさいと ひじきの まぜ ごはん","ro":"Konsai to hijiki no maze gohan","en":"Mixed rice with root vegetables and hijiki","s":15,"ing":["Mixed vegetables","Hijiki","Rice"]},
+{"p":129,"t":"U","ja":"もずくとオクラのみそ汁","kana":"もずくと オクラの みそしる","ro":"Mozuku to okura no misoshiru","en":"Miso soup with mozuku seaweed and okra","s":15,"ing":["Mozuku","Okra"]},
+{"p":129,"t":"U","ja":"たっぷり野菜のみぞれ汁","kana":"たっぷり やさいの みぞれじる","ro":"Tappuri yasai no mizore-jiru","en":"Vegetable-packed soup with grated daikon","s":15,"ing":["Mixed vegetables","Daikon"]},
+{"p":129,"t":"U","ja":"じゃがいもと小松菜のみそ汁","kana":"じゃがいもと こまつなの みそしる","ro":"Jagaimo to komatsuna no misoshiru","en":"Miso soup with potato and komatsuna","s":15,"ing":["Potato","Komatsuna"]},
+{"p":131,"t":"M","ja":"かつおの竜田揚げ","kana":"かつおの たつたあげ","ro":"Katsuo no tatsuta-age","en":"Bonito tatsuta-age (soy-marinated, fried in starch)","s":16,"ing":["Bonito"],"m":9},
+{"p":131,"t":"S","ja":"オクラとのりのナムル","kana":"オクラと のりの ナムル","ro":"Okura to nori no namuru","en":"Okra and nori namul (sesame-dressed)","s":16,"ing":["Okra","Nori, aonori"],"m":9},
+{"p":131,"t":"U","ja":"高野豆腐のすまし汁","kana":"こうやどうふの すましじる","ro":"Kōya-dōfu no sumashi-jiru","en":"Clear soup with freeze-dried tofu","s":16,"ing":["Freeze-dried tofu"],"m":9},
+{"p":132,"t":"M","ja":"青のりチーズの豚ヒレピカタ","kana":"あおのり チーズの ぶたヒレ ピカタ","ro":"Aonori chīzu no buta-hire pikata","en":"Pork tenderloin piccata with aonori and cheese","s":16,"ing":["Nori, aonori","Cheese","Pork"]},
+{"p":132,"t":"M","ja":"牛しゃぶの香りサラダ","kana":"ぎゅうしゃぶの かおり サラダ","ro":"Gyū-shabu no kaori sarada","en":"Beef shabu-shabu salad with fragrant herbs","s":16,"ing":["Beef"]},
+{"p":133,"t":"M","ja":"レバーと小松菜の炒めもの","kana":"レバーと こまつなの いためもの","ro":"Rebā to komatsuna no itamemono","en":"Liver and komatsuna stir-fry","s":16,"ing":["Liver","Komatsuna"]},
+{"p":133,"t":"M","ja":"レバーの赤ワイン煮","kana":"レバーの あかワインに","ro":"Rebā no aka-wain-ni","en":"Liver simmered in red wine","s":16,"ing":["Liver"]},
+{"p":134,"t":"M","ja":"かつおのステーキ","kana":"かつおの ステーキ","ro":"Katsuo no sutēki","en":"Bonito steak","s":16,"ing":["Bonito"]},
+{"p":134,"t":"M","ja":"かきと豆腐のみそ煮","kana":"かきと とうふの みそに","ro":"Kaki to tōfu no miso-ni","en":"Oysters and tofu simmered in miso","s":16,"ing":["Oysters","Tofu"]},
+{"p":135,"t":"M","ja":"あさりとキャベツのペペロンチーノ","kana":"あさりと キャベツの ペペロンチーノ","ro":"Asari to kyabetsu no peperonchīno","en":"Clams and cabbage peperoncino (garlic and chili)","s":16,"ing":["Clams","Cabbage"]},
+{"p":135,"t":"M","ja":"厚揚げのココット","kana":"あつあげの ココット","ro":"Atsuage no kokotto","en":"Thick fried tofu baked in a cocotte","s":16,"ing":["Fried tofu"]},
+{"p":136,"t":"S","ja":"小松菜とツナのマスタードあえ","kana":"こまつなと ツナの マスタード あえ","ro":"Komatsuna to tsuna no masutādo ae","en":"Komatsuna and tuna in mustard dressing","s":16,"ing":["Komatsuna","Canned tuna"]},
+{"p":136,"t":"S","ja":"めかぶ納豆","kana":"めかぶ なっとう","ro":"Mekabu nattō","en":"Natto with mekabu seaweed","s":16,"ing":["Wakame, mekabu","Natto"]},
+{"p":137,"t":"S","ja":"ほうれん草としらすのおかかソテー","kana":"ほうれんそうと しらすの おかか ソテー","ro":"Hōrensō to shirasu no okaka sotē","en":"Sautéed spinach and whitebait with bonito flakes","s":16,"ing":["Spinach","Whitebait, baby sardines"]},
+{"p":137,"t":"S","ja":"アスパラのポーチドエッグサラダ","kana":"アスパラの ポーチド エッグ サラダ","ro":"Asupara no pōchido eggu sarada","en":"Asparagus salad with poached egg","s":16,"ing":["Asparagus","Egg"]},
+{"p":137,"t":"S","ja":"ひじきサラダ","kana":"ひじき サラダ","ro":"Hijiki sarada","en":"Hijiki seaweed salad","s":16,"ing":["Hijiki"]},
+{"p":138,"t":"G","ja":"ミックスビーンズとあさりのジャンバラヤ","kana":"ミックス ビーンズと あさりの ジャンバラヤ","ro":"Mikkusu bīnzu to asari no janbaraya","en":"Jambalaya with mixed beans and clams","s":16,"ing":["Beans","Clams","Rice"]},
+{"p":138,"t":"G","ja":"アボカド納豆丼","kana":"アボカド なっとうどん","ro":"Abokado nattō-don","en":"Avocado and natto rice bowl","s":16,"ing":["Avocado","Natto","Rice"]},
+{"p":139,"t":"U","ja":"かぶとお揚げの豆乳みそ汁","kana":"かぶと おあげの とうにゅう みそしる","ro":"Kabu to oage no tōnyū misoshiru","en":"Soy milk miso soup with turnip and fried tofu","s":16,"ing":["Turnip","Fried tofu","Soy milk"]},
+{"p":139,"t":"U","ja":"キャベツと落とし卵の中華スープ","kana":"キャベツと おとしたまごの ちゅうか スープ","ro":"Kyabetsu to otoshi-tamago no chūka sūpu","en":"Chinese-style cabbage soup with poached egg","s":16,"ing":["Cabbage","Egg"]},
+{"p":139,"t":"U","ja":"大豆と野菜のスープ","kana":"だいずと やさいの スープ","ro":"Daizu to yasai no sūpu","en":"Soybean and vegetable soup","s":16,"ing":["Soybeans","Mixed vegetables"]},
+{"p":141,"t":"M","ja":"ほうれん草のドライカレー","kana":"ほうれんそうの ドライ カレー","ro":"Hōrensō no dorai karē","en":"Spinach dry curry","s":17,"ing":["Spinach"],"m":10},
+{"p":141,"t":"G","ja":"玄米ごはん","kana":"げんまい ごはん","ro":"Genmai gohan","en":"Brown rice","s":17,"ing":["Rice"],"m":10},
+{"p":141,"t":"D","ja":"フルーツポンチ","kana":"フルーツ ポンチ","ro":"Furūtsu ponchi","en":"Fruit punch (mixed fruit in syrup)","s":17,"ing":["Mixed fruit"],"m":10},
+{"p":142,"t":"M","ja":"牛肉とれんこん、しめじの黒こしょう炒め","kana":"ぎゅうにくと れんこん、 しめじの くろこしょう いため","ro":"Gyūniku to renkon, shimeji no kuro-koshō itame","en":"Black pepper beef with lotus root and shimeji","s":17,"ing":["Beef","Lotus root","Mushrooms"]},
+{"p":142,"t":"M","ja":"鶏と野菜のセロリ蒸し","kana":"とりと やさいの セロリむし","ro":"Tori to yasai no serori-mushi","en":"Chicken and vegetables steamed with celery","s":17,"ing":["Chicken","Mixed vegetables","Celery"]},
+{"p":143,"t":"M","ja":"さばのさっぱり煮","kana":"さばの さっぱりに","ro":"Saba no sappari-ni","en":"Light simmered mackerel","s":17,"ing":["Mackerel"]},
+{"p":143,"t":"M","ja":"めかじきの磯部揚げ","kana":"めかじきの いそべあげ","ro":"Mekajiki no isobe-age","en":"Swordfish fried in aonori seaweed batter","s":17,"ing":["Swordfish","Nori, aonori"]},
+{"p":144,"t":"S","ja":"里いものごまみそあえ","kana":"さといもの ごまみそ あえ","ro":"Satoimo no goma-miso ae","en":"Taro in sesame miso","s":17,"ing":["Taro"]},
+{"p":144,"t":"S","ja":"チンゲン菜とさつま揚げの煮びたし","kana":"チンゲンさいと さつまあげの にびたし","ro":"Chingensai to satsuma-age no ni-bitashi","en":"Bok choy and fried fish cake simmered in dashi","s":17,"ing":["Bok choy","Fish cake, fish sausage"]},
+{"p":145,"t":"S","ja":"ピーマンのカレー風味炒め","kana":"ピーマンの カレーふうみ いため","ro":"Pīman no karē-fūmi itame","en":"Curry-flavored green pepper stir-fry","s":17,"ing":["Bell and green pepper"]},
+{"p":145,"t":"S","ja":"大根のゆずしょうゆあえ","kana":"だいこんの ゆずしょうゆ あえ","ro":"Daikon no yuzu-shōyu ae","en":"Daikon in yuzu soy sauce","s":17,"ing":["Daikon"]},
+{"p":145,"t":"S","ja":"たけのこの中華風ひじき煮","kana":"たけのこの ちゅうかふう ひじきに","ro":"Takenoko no chūka-fū hijiki-ni","en":"Chinese-style simmered bamboo shoots and hijiki","s":17,"ing":["Bamboo shoots","Hijiki"]},
+{"p":146,"t":"S","ja":"アボカドとえびのわさびじょうゆあえ","kana":"アボカドと えびの わさびじょうゆ あえ","ro":"Abokado to ebi no wasabi-jōyu ae","en":"Avocado and shrimp in wasabi soy sauce","s":17,"ing":["Avocado","Shrimp"]},
+{"p":146,"t":"S","ja":"レタスのお浸し","kana":"レタスの おひたし","ro":"Retasu no ohitashi","en":"Lettuce steeped in dashi","s":17,"ing":["Lettuce"]},
+{"p":146,"t":"S","ja":"かぶとベーコンのガーリック炒め","kana":"かぶと ベーコンの ガーリック いため","ro":"Kabu to bēkon no gārikku itame","en":"Turnip and bacon garlic stir-fry","s":17,"ing":["Turnip","Ham, bacon, sausage"]},
+{"p":147,"t":"S","ja":"大根とじゃこのサラダ","kana":"だいこんと じゃこの サラダ","ro":"Daikon to jako no sarada","en":"Daikon and baby sardine salad","s":17,"ing":["Daikon","Whitebait, baby sardines"]},
+{"p":147,"t":"S","ja":"蒸し野菜の納豆ソース","kana":"むし やさいの なっとう ソース","ro":"Mushi yasai no nattō sōsu","en":"Steamed vegetables with natto sauce","s":17,"ing":["Mixed vegetables","Natto"]},
+{"p":147,"t":"S","ja":"オクラの和風あえもの","kana":"オクラの わふう あえもの","ro":"Okura no wafū aemono","en":"Japanese-style dressed okra","s":17,"ing":["Okra"]},
+{"p":148,"t":"G","ja":"めかぶときのこのスパゲッティ","kana":"めかぶと きのこの スパゲッティ","ro":"Mekabu to kinoko no supagetti","en":"Spaghetti with mekabu seaweed and mushrooms","s":17,"ing":["Wakame, mekabu","Mushrooms","Pasta"]},
+{"p":148,"t":"G","ja":"鶏とセロリの雑炊","kana":"とりと セロリの ぞうすい","ro":"Tori to serori no zōsui","en":"Rice porridge with chicken and celery","s":17,"ing":["Chicken","Celery","Rice"]},
+{"p":149,"t":"U","ja":"とろとろすまし汁","kana":"とろとろ すましじる","ro":"Torotoro sumashi-jiru","en":"Silky clear soup","s":17,"ing":[]},
+{"p":149,"t":"U","ja":"さつまいもとしめじのみそ汁","kana":"さつまいもと しめじの みそしる","ro":"Satsumaimo to shimeji no misoshiru","en":"Miso soup with sweet potato and shimeji","s":17,"ing":["Sweet potato","Mushrooms"]},
+{"p":149,"t":"U","ja":"水菜と長ねぎの鶏スープ","kana":"みずなと ながねぎの とり スープ","ro":"Mizuna to naganegi no tori sūpu","en":"Chicken soup with mizuna and leek","s":17,"ing":["Mizuna","Green onion","Chicken"]},
+{"p":152,"t":"M","ja":"野菜たっぷり豚すき煮","kana":"やさい たっぷり ぶたすきに","ro":"Yasai tappuri buta-sukini","en":"Sukiyaki-style pork with plenty of vegetables","s":18,"ing":["Mixed vegetables","Pork"]},
+{"p":152,"t":"M","ja":"鶏ささみのしそチーズロール","kana":"とりささみの しそ チーズ ロール","ro":"Tori-sasami no shiso chīzu rōru","en":"Chicken tenderloin rolls with shiso and cheese","s":18,"ing":["Chicken","Cheese"]},
+{"p":153,"t":"S","ja":"なすとじゃこのさっと炒め","kana":"なすと じゃこの さっと いため","ro":"Nasu to jako no satto itame","en":"Quick eggplant and baby sardine stir-fry","s":18,"ing":["Eggplant","Whitebait, baby sardines"]},
+{"p":153,"t":"S","ja":"たことわかめの酢のもの","kana":"たこと わかめの すのもの","ro":"Tako to wakame no sunomono","en":"Octopus and wakame in vinegar","s":18,"ing":["Octopus","Wakame, mekabu"]},
+{"p":153,"t":"S","ja":"チンゲン菜と桜えびの炒めもの","kana":"チンゲンさいと さくらえびの いためもの","ro":"Chingensai to sakuraebi no itamemono","en":"Bok choy and sakura shrimp stir-fry","s":18,"ing":["Bok choy","Shrimp"]},
+{"p":154,"t":"M","ja":"鶏と野菜のミルク煮","kana":"とりと やさいの ミルクに","ro":"Tori to yasai no miruku-ni","en":"Chicken and vegetables simmered in milk","s":19,"ing":["Chicken","Mixed vegetables","Milk, cream"]},
+{"p":154,"t":"M","ja":"レバーの甘辛炒め","kana":"レバーの あまから いため","ro":"Rebā no amakara itame","en":"Sweet and savory stir-fried liver","s":19,"ing":["Liver"]},
+{"p":155,"t":"S","ja":"大豆とじゃこの酢漬け","kana":"だいずと じゃこの すづけ","ro":"Daizu to jako no su-zuke","en":"Vinegar-pickled soybeans and baby sardines","s":19,"ing":["Soybeans","Whitebait, baby sardines"]},
+{"p":155,"t":"S","ja":"豆苗とパプリカの中華風ごまあえ","kana":"とうみょうと パプリカの ちゅうかふう ごま あえ","ro":"Tōmyō to papurika no chūka-fū goma ae","en":"Pea shoots and bell pepper in Chinese-style sesame dressing","s":19,"ing":["Pea shoots","Bell and green pepper"]},
+{"p":155,"t":"S","ja":"かぼちゃのデリサラダ","kana":"かぼちゃの デリ サラダ","ro":"Kabocha no deri sarada","en":"Deli-style pumpkin salad","s":19,"ing":["Pumpkin"]},
+{"p":156,"t":"M","ja":"鶏むね肉のチリソース炒め","kana":"とりむねにくの チリ ソース いため","ro":"Tori-muneniku no chiri sōsu itame","en":"Chicken breast stir-fried in chili sauce","s":20,"ing":["Chicken"]},
+{"p":156,"t":"M","ja":"たっぷり野菜のポークビーンズ","kana":"たっぷり やさいの ポーク ビーンズ","ro":"Tappuri yasai no pōku bīnzu","en":"Pork and beans with plenty of vegetables","s":20,"ing":["Mixed vegetables","Pork","Beans"]},
+{"p":157,"t":"M","ja":"高野豆腐の照り焼き","kana":"こうやどうふの てりやき","ro":"Kōya-dōfu no teriyaki","en":"Teriyaki freeze-dried tofu","s":20,"ing":["Freeze-dried tofu"]},
+{"p":157,"t":"M","ja":"厚揚げのしょうが回鍋肉","kana":"あつあげの しょうが ホイコーロー","ro":"Atsuage no shōga hoikōrō","en":"Ginger hoikoro with thick fried tofu (twice-cooked pork style)","s":20,"ing":["Fried tofu"]},
+{"p":158,"t":"S","ja":"大豆とごぼうの甘辛揚げ","kana":"だいずと ごぼうの あまからあげ","ro":"Daizu to gobō no amakara-age","en":"Sweet and savory fried soybeans and burdock","s":20,"ing":["Soybeans","Burdock"]},
+{"p":158,"t":"S","ja":"ツナとミックスビーンズのピーナッツあえ","kana":"ツナと ミックス ビーンズの ピーナッツ あえ","ro":"Tsuna to mikkusu bīnzu no pīnattsu ae","en":"Tuna and mixed beans in peanut dressing","s":20,"ing":["Canned tuna","Beans","Nuts"]},
+{"p":159,"t":"S","ja":"豆腐と水菜のサラダ","kana":"とうふと みずなの サラダ","ro":"Tōfu to mizuna no sarada","en":"Tofu and mizuna salad","s":20,"ing":["Tofu","Mizuna"]},
+{"p":159,"t":"S","ja":"ささみと野菜のアンチョビーマヨあえ","kana":"ささみと やさいの アンチョビー マヨ あえ","ro":"Sasami to yasai no anchobī mayo ae","en":"Chicken tenderloin and vegetables in anchovy mayo","s":20,"ing":["Chicken","Mixed vegetables"]},
+{"p":159,"t":"S","ja":"ブロッコリーと豆のサラダ","kana":"ブロッコリーと まめの サラダ","ro":"Burokkorī to mame no sarada","en":"Broccoli and bean salad","s":20,"ing":["Broccoli","Beans"]},
+{"p":160,"t":"M","ja":"鶏だんごのトマト煮","kana":"とりだんごの トマトに","ro":"Tori-dango no tomato-ni","en":"Chicken meatballs simmered in tomato","s":21,"ing":["Chicken","Ground meat","Tomato"]},
+{"p":160,"t":"M","ja":"かつおのレモンバター焼き","kana":"かつおの レモン バターやき","ro":"Katsuo no remon batā-yaki","en":"Bonito pan-fried in lemon butter","s":21,"ing":["Bonito","Lemon"]},
+{"p":161,"t":"S","ja":"ピーマンのきんぴら","kana":"ピーマンの きんぴら","ro":"Pīman no kinpira","en":"Green pepper kinpira (sautéed strips)","s":21,"ing":["Bell and green pepper"]},
+{"p":161,"t":"S","ja":"ブロッコリーのチーズあえ","kana":"ブロッコリーの チーズ あえ","ro":"Burokkorī no chīzu ae","en":"Broccoli tossed with cheese","s":21,"ing":["Broccoli","Cheese"]},
+{"p":161,"t":"S","ja":"トマトとクレソンのサラダ","kana":"トマトと クレソンの サラダ","ro":"Tomato to kureson no sarada","en":"Tomato and watercress salad","s":21,"ing":["Tomato","Watercress"]},
+{"p":162,"t":"R","ja":"梅ソーダ","kana":"うめ ソーダ","ro":"Ume sōda","en":"Plum soda","s":22,"ing":["Pickled plum"],"nd":1},
+{"p":162,"t":"R","ja":"ブルーベリーラッシー","kana":"ブルーベリー ラッシー","ro":"Burūberī rasshī","en":"Blueberry lassi","s":22,"ing":["Blueberry","Yogurt"],"nd":1},
+{"p":162,"t":"R","ja":"ハニージンジャースカッシュ","kana":"ハニー ジンジャー スカッシュ","ro":"Hanī jinjā sukasshu","en":"Honey ginger squash","s":22,"ing":[],"nd":1},
+{"p":163,"t":"R","ja":"アップルオレンジスムージー","kana":"アップル オレンジ スムージー","ro":"Appuru orenji sumūjī","en":"Apple orange smoothie","s":22,"ing":["Apple","Orange"],"nd":1},
+{"p":163,"t":"R","ja":"シナモンアップルミルク","kana":"シナモン アップル ミルク","ro":"Shinamon appuru miruku","en":"Cinnamon apple milk","s":22,"ing":["Apple","Milk, cream"],"nd":1},
+{"p":163,"t":"R","ja":"いちごミルクセーキ","kana":"いちご ミルクセーキ","ro":"Ichigo mirukusēki","en":"Strawberry milkshake","s":22,"ing":["Strawberry","Milk, cream"],"nd":1},
+{"p":163,"t":"R","ja":"キウイと小松菜のスムージー","kana":"キウイと こまつなの スムージー","ro":"Kiui to komatsuna no sumūjī","en":"Kiwi and komatsuna smoothie","s":22,"ing":["Kiwi","Komatsuna"],"nd":1},
+{"p":163,"t":"R","ja":"ホットハニーレモン","kana":"ホット ハニー レモン","ro":"Hotto hanī remon","en":"Hot honey lemon","s":22,"ing":["Lemon"],"nd":1},
+{"p":168,"t":"M","ja":"豚肉の中華蒸し","kana":"ぶたにくの ちゅうかむし","ro":"Butaniku no chūka-mushi","en":"Chinese-style steamed pork","s":23,"ing":["Pork"]},
+{"p":168,"t":"M","ja":"鶏とたっぷりトマトの和風煮込み","kana":"とりと たっぷり トマトの わふう にこみ","ro":"Tori to tappuri tomato no wafū nikomi","en":"Japanese-style chicken stew with plenty of tomato","s":23,"ing":["Chicken","Tomato"]},
+{"p":169,"t":"M","ja":"たらとじゃがいものスープ煮","kana":"たらと じゃがいもの スープに","ro":"Tara to jagaimo no sūpu-ni","en":"Cod and potatoes simmered in broth","s":23,"ing":["Cod","Potato"]},
+{"p":169,"t":"M","ja":"タンドリーかじき","kana":"タンドリー かじき","ro":"Tandorī kajiki","en":"Tandoori swordfish","s":23,"ing":["Swordfish"]},
+{"p":170,"t":"S","ja":"ほうれん草とエリンギのバター炒め","kana":"ほうれんそうと エリンギの バター いため","ro":"Hōrensō to eringi no batā itame","en":"Spinach and king oyster mushrooms fried in butter","s":23,"ing":["Spinach","Mushrooms"]},
+{"p":170,"t":"S","ja":"にんじんのしりしり","kana":"にんじんの しりしり","ro":"Ninjin no shirishiri","en":"Okinawan grated carrot stir-fry","s":23,"ing":["Carrot"]},
+{"p":171,"t":"S","ja":"キャベツの塩昆布あえ","kana":"キャベツの しおこんぶ あえ","ro":"Kyabetsu no shio-konbu ae","en":"Cabbage tossed with salted kombu","s":23,"ing":["Cabbage","Kombu"]},
+{"p":171,"t":"S","ja":"ブロッコリーの梅あえ","kana":"ブロッコリーの うめ あえ","ro":"Burokkorī no ume ae","en":"Broccoli with pickled plum","s":23,"ing":["Broccoli","Pickled plum"]},
+{"p":171,"t":"S","ja":"春菊とツナのマヨポンあえ","kana":"しゅんぎくと ツナの マヨポン あえ","ro":"Shungiku to tsuna no mayo-pon ae","en":"Chrysanthemum greens and tuna in ponzu mayo","s":23,"ing":["Chrysanthemum greens","Canned tuna"]},
+{"p":172,"t":"G","ja":"サーモンのホイル焼きごはん","kana":"サーモンの ホイルやき ごはん","ro":"Sāmon no hoiru-yaki gohan","en":"Foil-baked salmon rice","s":23,"ing":["Salmon","Rice"]},
+{"p":172,"t":"G","ja":"ハムとブロッコリーのレンジリゾット","kana":"ハムと ブロッコリーの レンジ リゾット","ro":"Hamu to burokkorī no renji rizotto","en":"Microwave risotto with ham and broccoli","s":23,"ing":["Ham, bacon, sausage","Broccoli","Rice"]},
+{"p":173,"t":"G","ja":"あさりときのこのトマトスパゲッティ","kana":"あさりと きのこの トマト スパゲッティ","ro":"Asari to kinoko no tomato supagetti","en":"Tomato spaghetti with clams and mushrooms","s":23,"ing":["Clams","Mushrooms","Tomato","Pasta"]},
+{"p":173,"t":"G","ja":"かぼちゃのミルクパスタ","kana":"かぼちゃの ミルク パスタ","ro":"Kabocha no miruku pasuta","en":"Creamy pumpkin milk pasta","s":23,"ing":["Pumpkin","Milk, cream","Pasta"]},
+{"p":174,"t":"G","ja":"いかのカレー焼きそば","kana":"いかの カレー やきそば","ro":"Ika no karē yakisoba","en":"Curry yakisoba with squid","s":23,"ing":["Squid","Other noodles"]},
+{"p":174,"t":"G","ja":"ごまみそ煮込みうどん","kana":"ごまみそ にこみ うどん","ro":"Goma-miso nikomi udon","en":"Udon simmered in sesame miso","s":23,"ing":["Udon"]},
+{"p":175,"t":"U","ja":"かんたんミネストローネ","kana":"かんたん ミネストローネ","ro":"Kantan minesutorōne","en":"Easy minestrone","s":23,"ing":["Mixed vegetables"]},
+{"p":175,"t":"U","ja":"鶏とキャベツの豆乳スープ","kana":"とりと キャベツの とうにゅう スープ","ro":"Tori to kyabetsu no tōnyū sūpu","en":"Chicken and cabbage soy milk soup","s":23,"ing":["Chicken","Cabbage","Soy milk"]},
+{"p":175,"t":"U","ja":"わかめとトマトの中華スープ","kana":"わかめと トマトの ちゅうか スープ","ro":"Wakame to tomato no chūka sūpu","en":"Chinese-style wakame and tomato soup","s":23,"ing":["Wakame, mekabu","Tomato"]}]};
+const PARTS={2:"Easy recipes by stage of pregnancy",3:"Nutritious make-ahead dishes",4:"Recipes for common discomforts",5:"Recipes for after birth and breastfeeding"};
+const TYPES=[["M","Main","主菜","#cf3a22","#fff"],["S","Side","副菜","#2b7a3d","#fff"],["G","Staple","主食","#6b3f26","#fff"],["U","Soup","汁もの","#2f459f","#fff"],["K","Make-ahead","作りおき","#f3b431","#211c19"],["D","Dessert","デザート","#ee94a9","#211c19"],["R","Drink","ドリンク","#6cc3ce","#211c19"],["F","Favorites","","light-dark(#211c19,#463d37)","#fff"]];
+const TN=Object.fromEntries(TYPES.map(t=>[t[0],t[1]])),TO=Object.fromEntries(TYPES.map((t,i)=>[t[0],i]));
+// extra words people might search for
+const SYN={"Eggplant":"aubergine","Zucchini":"courgette","Pumpkin":"squash","Shrimp":"prawn","Green onion":"scallion leek spring onion","Garlic chives":"chinese chives","Bell and green pepper":"capsicum paprika","Whitebait, baby sardines":"shirasu jako","Ground meat":"mince minced","Daikon":"radish","Dried daikon":"radish kiriboshi","Fried tofu":"atsuage aburaage","Chinese yam":"nagaimo","Mizuna":"greens","Komatsuna":"greens mustard spinach","Bonito":"skipjack katsuo","Cod roe":"mentaiko tarako","Bitter melon":"goya","Pickled plum":"umeboshi ume","Other noodles":"noodle","Udon":"noodle","Pasta":"noodle"};
+const GUIDE=[[2,"楽しい妊娠生活を送るために","For an enjoyable pregnancy"],[4,"おいしい食事で妊娠生活を楽しもう！","Enjoy your pregnancy with good food"],[14,"妊娠中の食事のポイント","Key points for eating during pregnancy"],[16,"妊娠中に気をつけたいこと","Things to be careful about during pregnancy"],[18,"時期別 妊娠中に必要な栄養素と食品","Nutrients and foods needed, by stage"],[20,"不調別 妊娠中に必要な栄養素と食品","Nutrients and foods needed, by discomfort"],[22,"妊娠中の調理のコツ","Cooking tips during pregnancy"],[24,"免疫力を高めましょう","Column: boosting your immunity"],[26,"妊娠中の食事のお悩みQ&A","Column: Q&A on eating during pregnancy"],[28,"体の変化と食べ方のポイント（妊娠初期）","Body changes and how to eat: early pregnancy"],[42,"体の変化と食べ方のポイント（妊娠中期）","Body changes and how to eat: mid pregnancy"],[58,"体の変化と食べ方のポイント（妊娠後期）","Body changes and how to eat: late pregnancy"],[164,"外食時に気をつけたいこと","Column: what to watch for when eating out"],[166,"体の変化と食べ方のポイント（産後）","Body changes and how to eat: after birth"]];
+const $=i=>document.getElementById(i),el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x==="class"?e.className=a[x]:x.startsWith("on")?e[x]=a[x]:a[x]!=null&&e.setAttribute(x,a[x]);e.append(...k.filter(v=>v!=null));return e};
+const fold=s=>s.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/é/g,"e");
+const plain=s=>s.replace(/[āīūēō]/g,c=>"aiueo"["āīūēō".indexOf(c)]);
+const long=s=>s.replace(/ō/g,"ou").replace(/ū/g,"uu").replace(/ā/g,"aa").replace(/ī/g,"ii").replace(/ē/g,"ee");
+const R=DATA.recs,per={};
+R.forEach(r=>{per[r.p]=(per[r.p]||0)+1;r.id="p"+r.p+"-"+per[r.p];const s=DATA.secs[r.s],o=fold(r.ro);
+ r.hay=[fold(r.ja),fold(r.kana).replace(/ /g,""),plain(o),long(o),plain(o).replace(/-/g,""),long(o).replace(/-/g,""),fold(r.en),r.ing.map(i=>i+" "+(SYN[i]||"")).join(" ").toLowerCase(),fold(s.ja+" "+s.en),TN[r.t].toLowerCase(),TYPES[TO[r.t]][2]].join(" | ")});
+const LS="recipe-index-view";let saved={};try{saved=JSON.parse(localStorage.getItem(LS))||{}}catch{}
+const S={q:"",types:[],fav:false,sec:"",ing:[],all:false,ck:"",menu:null,sort:"page",cmp:false,...saved};
+const marks=new Map();let ready=false,writable=false;
+const mk=id=>marks.get(id)||{};
+
+const rows=new Map();
+const icon=k=>{const s=el("span");s.innerHTML=k==="f"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.6 2.8 12 2.8 8.7A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9.2 1.7c0 3.300-2.200 6.900-9.200 11.800z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 12.400l3.100 3.100 6-6.600"/></svg>';return s.firstChild};
+for(const r of R){
+ const s=DATA.secs[r.s],m=r.m!=null?DATA.menus[r.m]:null;
+ r.f=el("button",{type:"button",class:"f","aria-pressed":"false","aria-label":"Favorite: "+r.en,title:"Favorite",disabled:"",onclick:()=>mark(r,"fav")},icon("f"));
+ r.k=el("button",{type:"button",class:"k","aria-pressed":"false","aria-label":"Cooked: "+r.en,title:"Cooked it",disabled:"",onclick:()=>mark(r,"cooked")},icon("k"));
+ r.sl=el("button",{type:"button",class:"mn",onclick:()=>{S.sec=String(r.s);go()}},s.en);
+ rows.set(r.id,el("li",{class:"row"},
+  el("div",{class:"pg"},el("b",{"aria-label":"Page "+r.p},String(r.p)),el("span",{class:"dot"+(r.nd?" o":""),style:`--c:var(--${r.t})`}),el("span",{},r.t==="K"?"Ahead":TN[r.t])),
+  el("div",{},el("h3",{lang:"ja"},r.ja),/[一-龥々]/.test(r.ja)?el("p",{class:"kana",lang:"ja"},r.kana):null,el("p",{class:"en"},r.en)),
+  el("div",{class:"tg"},...r.ing.map(i=>el("button",{type:"button",onclick:()=>{if(!S.ing.includes(i))S.ing.push(i);go()}},i)),r.sl,
+   m?el("button",{type:"button",class:"mn",onclick:()=>{S.menu=r.m;go()}},"Set menu, p."+r.p):null,
+   r.ja.startsWith("3食")?el("p",{},"The contents page prints 3食; probably meant as 3色 (three-color)."):null),
+  el("div",{class:"ac"},r.f,r.k)));
+}
+
+const TB=TYPES.map(([k,en,ja,c,t])=>{const n=el("span",{});const b=el("button",{type:"button",class:"tile",style:`--c:${c};--t:${t}`,onclick:()=>{if(k==="F")S.fav=!S.fav;else S.types=S.types.includes(k)?S.types.filter(x=>x!==k):[...S.types,k];render()}},el("b",{},en),el("i",{},k==="F"?icon("f"):el("span",{lang:"ja"},ja),n));$("tiles").append(b);return{k,b,n}});
+{let g,p;DATA.secs.forEach((s,i)=>{if(s.part!==p){p=s.part;g=el("optgroup",{label:"Part "+p+": "+PARTS[p]});$("sec").append(g)}g.append(el("option",{value:i},s.en+" "+s.ja))})}
+const IB=new Map();DATA.ing.forEach(([g,l])=>{const d=el("div");for(const i of l){const n=R.filter(r=>r.ing.includes(i)).length;if(!n)continue;const b=el("button",{type:"button",onclick:()=>{S.ing=S.ing.includes(i)?S.ing.filter(x=>x!==i):[...S.ing,i];render()}},i,el("small",{},String(n)));IB.set(i,b);d.append(b)}$("db").append(el("h3",{},g),d)});
+GUIDE.forEach(([p,j,e])=>$("gd").append(el("li",{},el("b",{},String(p)),el("div",{},e,el("span",{lang:"ja"},j)))));
+
+const coll=new Intl.Collator("ja"),cen=new Intl.Collator("en");
+function match(r,skip){
+ if(skip!=="t"&&S.types.length&&!S.types.includes(r.t))return false;
+ if(skip!=="f"&&S.fav&&!mk(r.id).fav)return false;
+ if(S.sec!==""&&r.s!==+S.sec)return false;
+ if(S.menu!=null&&r.m!==S.menu)return false;
+ if(S.ck==="y"&&!mk(r.id).cooked||S.ck==="n"&&mk(r.id).cooked)return false;
+ if(S.ing.length&&!(S.all?S.ing.every(i=>r.ing.includes(i)):S.ing.some(i=>r.ing.includes(i))))return false;
+ for(const w of S.tok){const d=w.match(/^p?\.?(\d+)$/);if(d?!(r.p===+d[1]||!w.startsWith("p")&&r.ja.includes(w)):!r.hay.includes(w))return false}
+ return true}
+function render(){
+ S.tok=plain(fold(S.q)).split(/[\s,、・]+/).filter(Boolean);
+ const L=R.filter(r=>match(r));
+ if(S.sort==="type")L.sort((a,b)=>TO[a.t]-TO[b.t]||a.p-b.p);else if(S.sort==="en")L.sort((a,b)=>cen.compare(a.en,b.en));else if(S.sort==="ja")L.sort((a,b)=>coll.compare(fold(a.kana),fold(b.kana)));
+ const f=document.createDocumentFragment();let g=null;
+ for(const r of L){const k=S.sort==="page"?r.s:S.sort==="type"?r.t:null;
+  if(k!==g){g=k;if(S.sort==="page"){const s=DATA.secs[k];f.append(el("li",{class:"gh"},el("p",{},"Part "+s.part+": "+PARTS[s.part]),el("h2",{},s.en,el("span",{lang:"ja"},s.ja))))}else if(k!=null)f.append(el("li",{class:"gh"},el("h2",{},TN[k],el("span",{lang:"ja"},TYPES[TO[k]][2]))))}
+  r.sl.hidden=S.sort==="page";f.append(rows.get(r.id))}
+ $("list").replaceChildren(f);$("list").classList.toggle("cmp",S.cmp);
+ $("no").hidden=L.length>0;$("no").firstChild.textContent=S.fav&&!R.some(r=>mk(r.id).fav)?(ready?"No favorites yet. Tap the heart on a dish to add it here.":"Loading your favorites…"):"No dishes match.";
+ $("n").textContent=L.length===R.length?R.length+" dishes":L.length+" of "+R.length+" dishes";
+ $("tiles").classList.toggle("on",S.types.length>0||S.fav);
+ for(const {k,b,n} of TB){b.setAttribute("aria-pressed",k==="F"?S.fav:S.types.includes(k));n.textContent=k==="F"?R.filter(r=>mk(r.id).fav&&match(r,"f")).length:R.filter(r=>r.t===k&&match(r,"t")).length}
+ if($("q").value!==S.q)$("q").value=S.q;$("qx").hidden=!S.q;
+ $("sort").value=S.sort;$("sec").value=S.sec;$("ck").value=S.ck;$("sec").classList.toggle("set",S.sec!=="");$("ck").classList.toggle("set",S.ck!=="");
+ $("ingt").textContent=S.ing.length?S.ing.length===1?S.ing[0]:S.ing.length+" chosen":"Any";$("ingb").classList.toggle("set",S.ing.length>0);
+ $("cmp").setAttribute("aria-pressed",S.cmp);$("cmp").textContent=S.cmp?"Show details":"Compact";
+ const A=[];S.ing.forEach(i=>A.push([i,()=>S.ing=S.ing.filter(x=>x!==i)]));if(S.menu!=null)A.push([DATA.menus[S.menu].en,()=>S.menu=null]);
+ if(S.q||S.types.length||S.fav||S.sec!==""||S.ck||A.length)A.push(["Clear all",clear]);
+ $("act").replaceChildren(...A.map(([t,fn])=>el("button",{type:"button",class:"x",onclick:()=>{fn();render()},"aria-label":t==="Clear all"?t:"Remove filter: "+t},t==="Clear all"?t:t+" ×")));
+ IB.forEach((b,i)=>b.setAttribute("aria-pressed",S.ing.includes(i)));document.querySelectorAll("#dm button").forEach(b=>b.setAttribute("aria-pressed",S.all===(b.dataset.a==="1")));
+ $("dd").textContent="Show "+L.length+(L.length===1?" dish":" dishes");
+ try{localStorage.setItem(LS,JSON.stringify({sort:S.sort,cmp:S.cmp,all:S.all}))}catch{}
+}
+function clear(){Object.assign(S,{q:"",types:[],fav:false,sec:"",ing:[],ck:"",menu:null})}
+const top=()=>{const y=$("bar").offsetTop;const b=document.querySelector("header").offsetHeight;if(scrollY>b)scrollTo(0,b)};
+function go(){render();top()}
+$("q").oninput=e=>{S.q=e.target.value;go()};$("qx").onclick=()=>{S.q="";render();$("q").focus()};
+$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)e.target.blur()};
+$("sort").onchange=e=>{S.sort=e.target.value;render()};$("sec").onchange=e=>{S.sec=e.target.value;render()};$("ck").onchange=e=>{S.ck=e.target.value;render()};
+$("cmp").onclick=()=>{S.cmp=!S.cmp;render()};$("reset").onclick=()=>{clear();render()};
+$("ingb").onclick=()=>$("dlg").showModal();$("dd").onclick=()=>{$("dlg").close();top()};$("dc").onclick=()=>{S.ing=[];render()};
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+document.querySelectorAll("#dm button").forEach(b=>b.onclick=()=>{S.all=b.dataset.a==="1";render()});
+addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&!$("dlg").open){e.preventDefault();$("q").focus()}});
+
+// favorites and cooked ticks: one record per dish in Firebase at /marks/<dish>, copied to this device for a fast start
+const say=t=>{$("msg").textContent=t||"";$("msg").hidden=!t};
+function paint(){for(const r of R){const m=mk(r.id);r.f.setAttribute("aria-pressed",!!m.fav);r.k.setAttribute("aria-pressed",!!m.cooked);r.f.disabled=r.k.disabled=!writable}}
+const DB=DB_URL.trim().replace(/\/+$/,""),ref=id=>DB+"/marks"+(id?"/"+id:"")+".json",LM="recipe-index-marks";
+const keep=()=>{try{localStorage.setItem(LM,JSON.stringify(Object.fromEntries(marks)))}catch{}};
+const clean=v=>({fav:v?.fav===true,cooked:v?.cooked===true});
+try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(LM))||{}))marks.set(k,clean(v))}catch{}
+const busy=new Map();
+function mark(r,key){
+ const v=!mk(r.id)[key],put=x=>{marks.set(r.id,{...clean(mk(r.id)),[key]:x});keep();paint();counts()};
+ put(v);if(!DB)return;
+ busy.set(r.id,(busy.get(r.id)||Promise.resolve()).then(()=>fetch(ref(r.id),{method:"PATCH",body:JSON.stringify({[key]:v})})).then(x=>{if(!x.ok)throw x;say("")}).catch(e=>{put(!v);
+  say(e.status===401||e.status===403?"The database rules don't allow saving. Check them in the Firebase console.":"That tick didn't save. Check your connection and try again.")}))}
+function counts(){const t=TB.find(x=>x.k==="F");t.n.textContent=R.filter(r=>mk(r.id).fav&&match(r,"f")).length}
+// one change from Firebase: path "/" is every dish, "/p30-1" one dish, "/p30-1/fav" one tick
+function change(path,data,merge){
+ const [id,key]=path.split("/").filter(Boolean);
+ if(!id){if(!merge)marks.clear();for(const [k,v] of Object.entries(data||{}))change("/"+k,v,merge&&!k.includes("/")&&v!==null)}
+ else if(key)marks.set(id,{...clean(mk(id)),[key]:data===true});
+ else if(data===null)marks.delete(id);
+ else marks.set(id,clean(merge?{...mk(id),...data}:data))}
+let es,slow,late=false;
+function connect(){
+ if(!DB){ready=writable=true;paint();render();return}
+ es?.close();clearTimeout(slow);
+ slow=setTimeout(()=>{late=true;say("Can't reach your synced favorites right now. Search and filters still work.")},10000);
+ es=new EventSource(ref());
+ const on=merge=>e=>{const {path,data}=JSON.parse(e.data),first=!ready;clearTimeout(slow);change(path,data,merge);keep();
+  ready=writable=true;if(late){late=false;say("")}paint();if(first)render();else counts()};
+ es.addEventListener("put",on(false));es.addEventListener("patch",on(true));
+ es.addEventListener("cancel",()=>{es.close();stop()});
+ es.onerror=()=>{if(es.readyState!==2)return;if(ready)slow=setTimeout(connect,5000);else stop()}}
+function stop(){clearTimeout(slow);writable=false;paint();say("Couldn't open the synced favorites. Check the database URL in index.html and the database rules.")}
+document.addEventListener("visibilitychange",()=>{if(DB&&!document.hidden&&(!es||es.readyState===2))connect()});
+render();paint();connect();
+}
+</script></body></html>

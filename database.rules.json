@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "marks": {
+      ".read": true,
+      "$dish": {
+        ".write": "$dish.length < 8 && $dish.matches(/^p[0-9]+-[0-9]$/)",
+        ".validate": "newData.hasChildren()",
+        "fav": { ".validate": "newData.isBoolean()" },
+        "cooked": { ".validate": "newData.isBoolean()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
